@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="wrap page-head prose prose-narrow">
+  <p class="small muted"><a href="{{ url('blog') }}">{{ t('blog_title') }}</a> · {{ post.created_at.date() }}</p>
+  <h1>{{ post.title }}</h1>
+  {% if post.description %}<p class="lead">{{ post.description }}</p>{% endif %}
+  {{ body }}
+  <p><a class="btn" href="{{ url('tools') }}">{{ t('hero_cta') }}</a></p>
+</article>
+{% endblock %}

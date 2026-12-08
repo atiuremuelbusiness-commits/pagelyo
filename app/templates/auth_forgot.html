@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="wrap auth">
+  <h1>{{ t('reset_title') }}</h1>
+  {% if info %}<p class="alert alert-ok" role="status">{{ t(info) }}</p>{% endif %}
+  {% if error %}<p class="alert" role="alert">{{ t(error) }}</p>{% endif %}
+  <form class="form card" method="post" action="/{{ lang }}/forgot">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label>{{ t('email') }}<input type="email" name="email" required autocomplete="email"></label>
+    <button class="btn">{{ t('reset_send') }}</button>
+  </form>
+</section>
+{% endblock %}

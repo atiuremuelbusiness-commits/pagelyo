@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="wrap page-head prose prose-narrow">
+{% if legal_note %}<p class="note">{{ legal_note }}</p>{% endif %}
+<h1>Terms of use and sale</h1>
+<p class="muted small">Last updated: 7 December 2026</p>
+
+<h2>1. Purpose</h2>
+<p>These terms govern the use of the online service {{ config.SITE_NAME }} (conversion, editing and organization of PDF, Word and image documents), published by {{ config.COMPANY_NAME }}, and the purchase of paid plans.</p>
+
+<h2>2. Access</h2>
+<p>Tools are available without an account within the free plan limits. An account requires a valid email address; you are responsible for keeping your password confidential.</p>
+
+<h2>3. Your documents</h2>
+<ul>
+  <li>You keep ownership of your documents and confirm you have the rights needed to process them.</li>
+  <li>You must not process unlawful content, remove protections you are not authorized to remove, or infringe third-party rights. The "Unlock PDF" tool requires the document's password.</li>
+  <li>Files are deleted automatically (see the <a href="{{ url('privacy') }}">privacy policy</a>). Keep your originals: we keep no copy.</li>
+</ul>
+
+<h2>4. Quality of results</h2>
+<p>Conversions are performed by automatic engines. Layout fidelity and OCR accuracy depend on the quality of the source document and cannot be guaranteed at 100%. Check the produced documents before any important use.</p>
+
+<h2>5. Paid plans</h2>
+<ul>
+  <li>Plans: Premium monthly (€{{ "%.2f"|format(prices.premium_month.amount / 100) }} incl. VAT/month), Premium yearly (€{{ "%.2f"|format(prices.premium_year.amount / 100) }}/year), Pro (€{{ "%.2f"|format(prices.pro_month.amount / 100) }}/month). Prices are those shown on the <a href="{{ url('pricing') }}">pricing page</a> at the time of purchase.</li>
+  <li>Payment is made by card through Stripe. The subscription renews automatically at each term until cancelled.</li>
+  <li><strong>Cancellation</strong>: at any time from the dashboard ("Manage subscription"). It takes effect at the end of the current, already paid period; no pro-rata refund unless required by law.</li>
+  <li>If a payment fails, Stripe retries it; otherwise the account returns to the free plan.</li>
+  <li><strong>Right of withdrawal (EU consumers)</strong>: 14 days from purchase. By requesting immediate access to Premium you agree that the service starts before this period ends; if you withdraw, the amount for the service already provided may be kept pro rata. Use the <a href="{{ url('contact') }}">contact form</a> to exercise it.</li>
+  <li>An invoice is issued for each payment.</li>
+</ul>
+
+<h2>6. Usage limits and availability</h2>
+<p>Daily, size and file-count limits apply depending on the plan. The service is provided "as is" with a best-efforts obligation; maintenance interruptions may occur. Abusive automated use (bots, bypassing limits) may lead to suspension.</p>
+
+<h2>7. Liability</h2>
+<p>The publisher's liability is limited to direct and foreseeable damage and capped at the amounts paid in the last 12 months. It cannot be engaged for the loss of data whose original the user did not keep.</p>
+
+<h2>8. Personal data</h2>
+<p>See the <a href="{{ url('privacy') }}">privacy policy</a>.</p>
+
+<h2>9. Mediation and governing law</h2>
+<p>French law. Consumers may use the consumer mediator free of charge ([mediator to be completed]).</p>
+
+<h2>10. Changes</h2>
+<p>These terms may change; subscribers are informed by email of any substantial change at least 30 days before it applies.</p>
+</article>
+{% endblock %}

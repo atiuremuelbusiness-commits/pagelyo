@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="wrap page-head prose prose-narrow">
+<h1>Mentions légales</h1>
+<h2>Éditeur</h2>
+<p>{{ config.COMPANY_NAME }}<br>{{ config.COMPANY_ADDRESS }}<br>{{ config.COMPANY_ID }}<br>Contact : {{ config.CONTACT_EMAIL }}</p>
+<p>Directeur de la publication : le représentant légal de l'éditeur.</p>
+<h2>Hébergement</h2>
+<p>{{ config.HOSTING_PROVIDER }}</p>
+<h2>Propriété intellectuelle</h2>
+<p>Les textes, le logo et l'interface de {{ config.SITE_NAME }} sont protégés. Les documents que vous traitez restent votre propriété exclusive.</p>
+<h2>Logiciels libres</h2>
+<p>Le service s'appuie sur des logiciels libres, dont Tesseract OCR (Apache 2.0), LibreOffice (MPL 2.0), MuPDF/PyMuPDF (AGPL 3.0), pdf2docx (GPL 3.0), pypdf (BSD). Conformément à la licence AGPL 3.0, le code source de l'application est mis à la disposition de ses utilisateurs : {{ config.SOURCE_URL }}.</p>
+</article>
+{% endblock %}

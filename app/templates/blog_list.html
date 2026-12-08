@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="wrap page-head prose-narrow">
+  <h1>{{ t('blog_title') }}</h1>
+  <p class="lead">{{ t('blog_sub') }}</p>
+  {% for p in posts %}
+  <article class="card" style="margin-bottom:14px">
+    <h2 style="font-size:1.3rem"><a href="/{{ lang }}/blog/{{ p.slug }}">{{ p.title }}</a></h2>
+    <p class="muted">{{ p.description }}</p>
+    <p class="small muted">{{ p.created_at.date() }}</p>
+  </article>
+  {% else %}
+  <p class="muted">—</p>
+  {% endfor %}
+</section>
+{% endblock %}

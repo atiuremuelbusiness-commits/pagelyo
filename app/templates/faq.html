@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% block content %}
+<section class="wrap page-head prose-narrow"><h1>{{ t('faq_page_title') }}</h1></section>
+<section class="wrap prose-narrow">{{ m.faq_list(faqs) }}
+  <p style="margin-top:28px"><a href="{{ url('contact') }}">{{ t('contact_title') }} →</a></p>
+</section>
+{% endblock %}

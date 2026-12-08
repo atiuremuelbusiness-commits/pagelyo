@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% block content %}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1>{{ t('hero_title') }}</h1>
+      <p class="lead">{{ t('hero_sub') }}</p>
+      <div class="hero-actions">
+        <a class="btn" href="{{ url(tool='pdf_to_word') }}">{{ t('tools.pdf_to_word.name') }}</a>
+        <a class="btn btn-ghost" href="{{ url(tool='image_to_word') }}">{{ t('tools.image_to_word.name') }}</a>
+      </div>
+      <ul class="trust">
+        <li>{{ t('trust_1', ttl=config.FILE_TTL_MINUTES) }}</li>
+        <li>{{ t('trust_2') }}</li>
+        <li>{{ t('trust_3') }}</li>
+      </ul>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="paper paper-a"><span class="ln w80"></span><span class="ln w60"></span><span class="ln w90"></span><span class="ln w40"></span><span class="tbl"></span><span class="ln w70"></span></div>
+      <div class="paper paper-b"><span class="tag">DOCX</span><span class="ln w70"></span><span class="ln w90"></span><span class="ln w50"></span><span class="tbl"></span><span class="ln w80"></span></div>
+      <div class="arrow">→</div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="section-head">
+    <h2>{{ t('home_popular') }}</h2>
+    <a class="more" href="{{ url('tools') }}">{{ t('home_all', n=n_tools) }} →</a>
+  </div>
+  <div class="tool-grid">
+    {% for tl in featured %}{{ m.tool_card(tl) }}{% endfor %}
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap section">
+    <h2>{{ t('home_why') }}</h2>
+    <div class="why-grid">
+      {% for i in range(1, 5) %}
+      <div class="why"><span class="why-n">0{{ i }}</span><h3>{{ t('why_' ~ i ~ '_t') }}</h3><p>{{ t('why_' ~ i ~ '_d') }}</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="wrap section cta-final">
+  <h2>{{ t('pricing_title') }}</h2>
+  <p class="lead">{{ t('pricing_sub') }}</p>
+  <a class="btn" href="{{ url('pricing') }}">{{ t('hero_cta2') }}</a>
+</section>
+{% endblock %}

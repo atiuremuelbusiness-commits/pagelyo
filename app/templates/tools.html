@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% block content %}
+<section class="wrap page-head">
+  <h1>{{ h1 or t('tools_title') }}</h1>
+  <p class="lead">{{ description }}</p>
+</section>
+<div class="wrap">
+{% for cat, label, items in cats %}
+  <section class="section-tight">
+    <h2 class="cat-h"><span class="dot cat-{{ cat }}"></span>{{ label }}</h2>
+    <div class="tool-grid">{% for tl in items %}{{ m.tool_card(tl) }}{% endfor %}</div>
+  </section>
+{% endfor %}
+</div>
+{% endblock %}

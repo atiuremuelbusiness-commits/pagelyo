@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="wrap auth">
+  <h1>{{ t('login_title') }}</h1>
+  {% if error %}<p class="alert" role="alert">{{ t(error) }}</p>{% endif %}
+  <form class="form card" method="post" action="/{{ lang }}/login">
+    <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="next" value="{{ next }}">
+    <label>{{ t('email') }}<input type="email" name="email" required autocomplete="email"></label>
+    <label>{{ t('password') }}<input type="password" name="password" required autocomplete="current-password"></label>
+    <button class="btn">{{ t('login_title') }}</button>
+    <a class="small" href="{{ url('forgot') }}">{{ t('forgot') }}</a>
+  </form>
+  <p class="small muted" style="margin-top:16px">{{ t('no_account') }} <a href="{{ url('signup') }}">{{ t('nav_signup') }}</a></p>
+</section>
+{% endblock %}

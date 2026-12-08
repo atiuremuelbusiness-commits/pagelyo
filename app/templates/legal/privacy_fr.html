@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="wrap page-head prose prose-narrow">
+<h1>Politique de confidentialité</h1>
+<p class="muted small">Dernière mise à jour : 7 décembre 2026</p>
+
+<h2>1. Responsable du traitement</h2>
+<p>{{ config.COMPANY_NAME }}, {{ config.COMPANY_ADDRESS }} ({{ config.COMPANY_ID }}), éditeur de {{ config.SITE_NAME }}. Contact : <a href="{{ url('contact') }}">formulaire de contact</a> ou {{ config.CONTACT_EMAIL }}.</p>
+
+<h2>2. Vos fichiers</h2>
+<ul>
+  <li>Les fichiers envoyés servent uniquement à réaliser la conversion demandée (exécution du service, art. 6.1.b RGPD).</li>
+  <li>Ils sont traités sur nos serveurs, par des logiciels, sans intervention humaine, et ne sont jamais transmis à des services d'intelligence artificielle tiers ni utilisés pour entraîner un modèle.</li>
+  <li><strong>Les fichiers d'origine sont supprimés dès la fin du traitement.</strong> Le résultat reste téléchargeable pendant {{ config.FILE_TTL_MINUTES }} minutes puis est supprimé automatiquement. Un fichier non traité est supprimé au plus tard après {{ config.FILE_TTL_MINUTES }} minutes.</li>
+  <li>Nous ne conservons aucune copie, aucune sauvegarde de vos documents.</li>
+</ul>
+
+<h2>3. Données que nous traitons</h2>
+<table>
+<thead><tr><th>Donnée</th><th>Finalité</th><th>Base légale</th><th>Durée</th></tr></thead>
+<tbody>
+<tr><td>E-mail, nom (facultatif), mot de passe chiffré (scrypt)</td><td>Compte utilisateur</td><td>Contrat</td><td>Jusqu'à la suppression du compte</td></tr>
+<tr><td>Métadonnées de conversion (outil, taille, durée, statut, nom du fichier produit pour l'historique Premium)</td><td>Quotas, historique, statistiques, détection d'erreurs</td><td>Contrat / intérêt légitime</td><td>12 mois</td></tr>
+<tr><td>Empreinte non réversible de l'adresse IP, renouvelée chaque jour</td><td>Limites d'usage des visiteurs sans compte, protection contre les abus</td><td>Intérêt légitime</td><td>12 mois (inutilisable au-delà du jour)</td></tr>
+<tr><td>Données d'abonnement (identifiants Stripe, statut, factures)</td><td>Paiement et facturation</td><td>Contrat, obligation légale</td><td>10 ans pour les pièces comptables</td></tr>
+<tr><td>Messages envoyés via le formulaire</td><td>Répondre à vos demandes</td><td>Intérêt légitime</td><td>3 ans</td></tr>
+<tr><td>Compteurs de pages vues agrégés (sans cookie, sans donnée personnelle)</td><td>Mesure d'audience</td><td>Intérêt légitime</td><td>25 mois</td></tr>
+</tbody></table>
+
+<h2>4. Destinataires et sous-traitants</h2>
+<ul>
+  <li>Hébergement : {{ config.HOSTING_PROVIDER }} (serveurs situés dans l'Union européenne).</li>
+  <li>Paiement : Stripe Payments Europe Ltd. Vos données de carte sont saisies chez Stripe ; nous n'y avons jamais accès.</li>
+  <li>E-mails transactionnels : prestataire SMTP configuré par l'éditeur.</li>
+</ul>
+<p>Aucune donnée n'est vendue ni louée.</p>
+
+<h2>5. Vos droits</h2>
+<p>Vous disposez des droits d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité. Depuis votre tableau de bord, vous pouvez <strong>télécharger vos données</strong> (JSON) et <strong>supprimer votre compte</strong> immédiatement. Pour toute autre demande, écrivez-nous via le <a href="{{ url('contact') }}">formulaire de contact</a> ; réponse sous un mois. Vous pouvez saisir la CNIL (www.cnil.fr).</p>
+
+<h2>6. Sécurité</h2>
+<p>Connexion chiffrée (HTTPS), mots de passe hachés, contrôle du type réel des fichiers, accès administrateur restreint, journalisation technique sans contenu de document.</p>
+
+<h2>7. Cookies</h2>
+<p>Voir la <a href="{{ url('cookies') }}">politique cookies</a> : un seul cookie, strictement nécessaire.</p>
+</article>
+{% endblock %}

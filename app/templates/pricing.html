@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% macro features(p, plan_name) -%}
+<ul>
+  <li>{{ t('f_all_tools', n=n_tools) }}</li>
+  <li>{{ t('f_jobs', n=p.daily_jobs) }}</li>
+  <li>{{ t('f_size', n=p.max_mb) }}</li>
+  <li>{{ t('f_files', n=p.max_files) }}</li>
+  <li>{{ t('f_ocr', n=p.ocr_pages) }}</li>
+  {% if p.batch %}<li>{{ t('f_batch') }}</li>{% endif %}
+  {% if p.history %}<li>{{ t('f_history') }}</li>{% endif %}
+  {% if p.priority < 2 %}<li>{{ t('f_priority') }}</li>{% endif %}
+  <li>{{ t('f_noads') }}</li>
+</ul>
+{%- endmacro %}
+{% macro money(cents) %}{{ "%.2f"|format(cents / 100) | replace('.', ',' if lang != 'en' else '.') }} €{% endmacro %}
+{% macro buy(key, label, primary=true) -%}
+  {% if not stripe_on %}
+    <p class="small muted">{{ t('payments_off') }}</p>
+  {% elif user %}
+    <form method="post" action="/{{ lang }}/billing/checkout">
+      <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="price" value="{{ key }}">
+      <button class="btn {{ '' if primary else 'btn-ghost' }}" style="width:100%">{{ label }}</button>
+    </form>
+  {% else %}
+    <a class="btn {{ '' if primary else 'btn-ghost' }}" href="{{ url('signup') }}">{{ label }}</a>
+  {% endif %}
+{%- endmacro %}
+{% block content %}
+<section class="wrap page-head" style="text-align:center">
+  <h1>{{ t('pricing_title') }}</h1>
+  <p class="lead" style="margin:0 auto">{{ t('pricing_sub') }}</p>
+</section>
+<section class="wrap section">
+  <div class="plans">
+    <div class="plan">
+      <h2>{{ t('plan_free') }}</h2>
+      <div class="price">0 €<small>{{ t('per_month') }}</small></div>
+      {{ features(plans.free, 'free') }}
+      {% if plan == 'free' %}<span class="badge">{{ t('current_plan') }}</span>{% else %}
+      <a class="btn btn-ghost" href="{{ url('signup') if not user else url('tools') }}">{{ t('get_started') }}</a>{% endif %}
+    </div>
+    <div class="plan featured">
+      <h2>{{ t('plan_premium') }}</h2>
+      <div class="price">{{ money(prices.premium_month.amount) }}<small>{{ t('per_month') }}</small></div>
+      {% if prices.premium_year %}
+      <p class="small"><span class="badge">{% if prices.premium_year.promo %}{{ t('promo') }}{% else %}{{ t('yearly') }}{% endif %}</span>
+        {{ money(prices.premium_year.amount) }}{{ t('per_year') }}</p>
+      {% endif %}
+      {{ features(plans.premium, 'premium') }}
+      {% if plan == 'premium' %}<span class="badge">{{ t('current_plan') }}</span>{% else %}
+      {{ buy('premium_month', t('choose', plan=t('plan_premium')) ~ ' · ' ~ t('monthly')) }}
+      {% if prices.premium_year %}{{ buy('premium_year', t('choose', plan=t('plan_premium')) ~ ' · ' ~ t('yearly'), false) }}{% endif %}
+      {% endif %}
+    </div>
+    <div class="plan">
+      <h2>{{ t('plan_pro') }}</h2>
+      <div class="price">{{ money(prices.pro_month.amount) }}<small>{{ t('per_month') }}</small></div>
+      {{ features(plans.pro, 'pro') }}
+      {% if plan == 'pro' %}<span class="badge">{{ t('current_plan') }}</span>{% else %}
+      {{ buy('pro_month', t('choose', plan=t('plan_pro')), false) }}{% endif %}
+    </div>
+  </div>
+</section>
+<section class="wrap section prose-narrow">
+  <h2>{{ t('faq_title') }}</h2>
+  {{ m.faq_list([(t('pricing_faq_1_q'), t('pricing_faq_1_a')), (t('pricing_faq_2_q'), t('pricing_faq_2_a')), (t('pricing_faq_3_q'), t('pricing_faq_3_a'))]) }}
+</section>
+{% endblock %}

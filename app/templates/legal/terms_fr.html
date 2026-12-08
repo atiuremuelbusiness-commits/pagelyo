@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="wrap page-head prose prose-narrow">
+<h1>Conditions générales d'utilisation et de vente</h1>
+<p class="muted small">Dernière mise à jour : 7 décembre 2026</p>
+
+<h2>1. Objet</h2>
+<p>Les présentes conditions régissent l'utilisation du service en ligne {{ config.SITE_NAME }} (conversion, modification et organisation de documents PDF, Word et images), édité par {{ config.COMPANY_NAME }}, ainsi que la souscription aux offres payantes.</p>
+
+<h2>2. Accès au service</h2>
+<p>Les outils sont accessibles sans compte dans les limites de l'offre gratuite. La création d'un compte nécessite une adresse e-mail valide ; vous êtes responsable de la confidentialité de votre mot de passe.</p>
+
+<h2>3. Vos documents</h2>
+<ul>
+  <li>Vous restez propriétaire de vos documents et garantissez disposer des droits nécessaires pour les traiter.</li>
+  <li>Il est interdit de traiter des contenus illicites, de contourner la protection de documents dont vous n'êtes pas autorisé à lever la protection, ou de porter atteinte aux droits de tiers. L'outil « Déverrouiller PDF » exige le mot de passe du document.</li>
+  <li>Les fichiers sont supprimés automatiquement (voir la <a href="{{ url('privacy') }}">politique de confidentialité</a>). Conservez vos originaux : nous ne gardons aucune copie.</li>
+</ul>
+
+<h2>4. Qualité des résultats</h2>
+<p>Les conversions sont réalisées par des moteurs automatiques. La fidélité de la mise en page et la précision de l'OCR dépendent de la qualité du document source ; elles ne peuvent être garanties à 100 %. Vérifiez les documents produits avant tout usage important.</p>
+
+<h2>5. Offres payantes</h2>
+<ul>
+  <li>Offres : Premium mensuel ({{ "%.2f"|format(prices.premium_month.amount / 100) }} € TTC/mois), Premium annuel ({{ "%.2f"|format(prices.premium_year.amount / 100) }} € TTC/an), Pro ({{ "%.2f"|format(prices.pro_month.amount / 100) }} € TTC/mois). Les prix en vigueur sont ceux affichés sur la page <a href="{{ url('pricing') }}">Tarifs</a> au moment de la souscription.</li>
+  <li>Le paiement est réalisé par carte via Stripe. L'abonnement est reconduit tacitement à chaque échéance jusqu'à résiliation.</li>
+  <li><strong>Résiliation</strong> : à tout moment depuis le tableau de bord (« Gérer l'abonnement »). Elle prend effet à la fin de la période en cours, déjà payée ; aucun prorata n'est remboursé sauf obligation légale.</li>
+  <li>En cas d'échec de paiement, Stripe effectue de nouvelles tentatives ; à défaut, le compte repasse à l'offre gratuite.</li>
+  <li><strong>Droit de rétractation (consommateurs)</strong> : vous disposez de 14 jours à compter de la souscription. En demandant l'accès immédiat au service Premium, vous acceptez qu'il commence avant la fin de ce délai ; en cas de rétractation, le montant correspondant au service déjà fourni pourra être conservé au prorata (art. L221-28 et L221-25 du Code de la consommation). Pour l'exercer, utilisez le <a href="{{ url('contact') }}">formulaire de contact</a>.</li>
+  <li>Une facture est émise pour chaque paiement.</li>
+</ul>
+
+<h2>6. Limites d'usage et disponibilité</h2>
+<p>Des limites quotidiennes, de taille et de nombre de fichiers s'appliquent selon l'offre. Le service est fourni « en l'état », avec une obligation de moyens ; des interruptions pour maintenance peuvent survenir. Toute utilisation automatisée abusive (robots, contournement des limites) peut entraîner la suspension de l'accès.</p>
+
+<h2>7. Responsabilité</h2>
+<p>La responsabilité de l'éditeur est limitée aux dommages directs et prévisibles, et plafonnée aux sommes versées au cours des 12 derniers mois. Elle ne saurait être engagée pour une perte de données dont l'utilisateur n'a pas conservé l'original.</p>
+
+<h2>8. Données personnelles</h2>
+<p>Voir la <a href="{{ url('privacy') }}">politique de confidentialité</a>.</p>
+
+<h2>9. Médiation et droit applicable</h2>
+<p>Droit français. En cas de litige, le consommateur peut recourir gratuitement au médiateur de la consommation : [médiateur à compléter]. À défaut d'accord amiable, les tribunaux compétents sont ceux prévus par la loi.</p>
+
+<h2>10. Modification</h2>
+<p>Ces conditions peuvent évoluer ; les abonnés sont informés par e-mail de toute modification substantielle au moins 30 jours avant son entrée en vigueur.</p>
+</article>
+{% endblock %}

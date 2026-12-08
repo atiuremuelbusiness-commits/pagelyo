@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="wrap page-head prose prose-narrow">
+<h1>Gestion des cookies</h1>
+<p class="muted small">Dernière mise à jour : 7 décembre 2026</p>
+<p>{{ config.SITE_NAME }} n'utilise <strong>aucun cookie publicitaire, de suivi ou de mesure d'audience tiers</strong>. C'est pourquoi aucun bandeau de consentement ne vous est présenté : seuls les cookies strictement nécessaires au fonctionnement du service sont déposés, ce qui est exempté de consentement (art. 82 de la loi Informatique et Libertés).</p>
+<table>
+<thead><tr><th>Nom</th><th>Rôle</th><th>Durée</th></tr></thead>
+<tbody>
+<tr><td>pg_session</td><td>Session signée : rattache vos fichiers en cours à votre navigateur, maintient votre connexion, protège les formulaires (jeton anti-CSRF).</td><td>30 jours</td></tr>
+</tbody></table>
+<p>Notre mesure d'audience consiste en de simples compteurs de pages vues côté serveur, sans cookie ni identifiant.</p>
+<p>Lors d'un paiement, vous êtes redirigé vers Stripe, qui dépose ses propres cookies nécessaires à la sécurité du paiement (voir la politique de Stripe).</p>
+<p>Vous pouvez supprimer les cookies dans les réglages de votre navigateur ; le site fonctionnera, mais vos fichiers en cours et votre connexion seront perdus.</p>
+<p><em>Si des publicités ou des outils d'analyse tiers sont ajoutés à l'avenir, un mécanisme de consentement préalable sera mis en place avant tout dépôt.</em></p>
+</article>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% set GLYPH = {
+  'pdf_to_word': 'W', 'image_to_word': 'Aa', 'word_to_pdf': 'PDF', 'pdf_to_jpg': 'JPG', 'pdf_to_png': 'PNG',
+  'image_to_pdf': 'PDF', 'merge': '+', 'split': '÷', 'compress': '↓', 'organize': '▦', 'rotate': '↻',
+  'ocr': 'OCR', 'protect': '●', 'unlock': '○', 'page_numbers': '1 2', 'watermark': '≈', 'extract_text': 'Tx',
+  'extract_images': '▣'} %}
+
+{% macro icon(tid, cat) -%}
+<span class="ticon cat-{{ cat }}" aria-hidden="true">
+  <svg viewBox="0 0 40 48" width="40" height="48"><path d="M3 3h24l10 10v32H3z" class="sheet"/><path d="M27 3v10h10" class="fold"/></svg>
+  <b>{{ GLYPH.get(tid, '') }}</b>
+</span>
+{%- endmacro %}
+
+{% macro tool_card(tl) -%}
+<a class="tool-card" href="{{ tl.url }}">
+  {{ icon(tl.id, tl.cat) }}
+  <span class="tool-card-text"><strong>{{ tl.name }}</strong><span>{{ tl.short }}</span></span>
+</a>
+{%- endmacro %}
+
+{% macro faq_list(items) -%}
+<div class="faq">
+{% for q, a in items %}
+  <details><summary>{{ q }}</summary><p>{{ a }}</p></details>
+{% endfor %}
+</div>
+{%- endmacro %}

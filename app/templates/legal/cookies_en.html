@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="wrap page-head prose prose-narrow">
+{% if legal_note %}<p class="note">{{ legal_note }}</p>{% endif %}
+<h1>Cookie policy</h1>
+<p class="muted small">Last updated: 7 December 2026</p>
+<p>{{ config.SITE_NAME }} uses <strong>no advertising, tracking or third-party analytics cookies</strong>. That is why no consent banner is shown: only cookies strictly necessary for the service are set, which are exempt from consent under the ePrivacy rules.</p>
+<table>
+<thead><tr><th>Name</th><th>Purpose</th><th>Lifetime</th></tr></thead>
+<tbody>
+<tr><td>pg_session</td><td>Signed session: links your files in progress to your browser, keeps you logged in, protects forms (anti-CSRF token).</td><td>30 days</td></tr>
+</tbody></table>
+<p>Our audience measurement is made of plain server-side page view counters, with no cookie and no identifier.</p>
+<p>When you pay, you are redirected to Stripe, which sets its own cookies required for payment security (see Stripe's policy).</p>
+<p>You can delete cookies in your browser settings; the site will still work, but files in progress and your login will be lost.</p>
+<p><em>If ads or third-party analytics are ever added, a prior-consent mechanism will be set up before anything is stored.</em></p>
+</article>
+{% endblock %}

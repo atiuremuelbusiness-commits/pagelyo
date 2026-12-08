@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="wrap page-head prose-narrow" style="text-align:center;padding:80px 20px">
+  <h1>{{ t('e404') }}</h1>
+  <p class="lead" style="margin:0 auto 24px">{{ t('e404_text') }}</p>
+  <a class="btn" href="{{ url() }}">{{ t('home') }}</a> <a class="btn btn-ghost" href="{{ url('tools') }}">{{ t('nav_tools') }}</a>
+</section>
+{% endblock %}

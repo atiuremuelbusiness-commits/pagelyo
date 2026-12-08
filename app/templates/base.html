@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+{% if description %}<meta name="description" content="{{ description }}">{% endif %}
+{% if noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
+{% if canonical %}<link rel="canonical" href="{{ canonical }}">{% endif %}
+{% if alternates and alternates|length > 1 %}
+{% for lg, href in alternates.items() %}<link rel="alternate" hreflang="{{ lg }}" href="{{ href }}">
+{% endfor %}<link rel="alternate" hreflang="x-default" href="{{ alternates['en'] }}">
+{% endif %}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ config.SITE_NAME }}">
+<meta property="og:title" content="{{ title }}">
+{% if description %}<meta property="og:description" content="{{ description }}">{% endif %}
+{% if canonical %}<meta property="og:url" content="{{ canonical }}">{% endif %}
+<meta property="og:image" content="{{ config.BASE_URL }}/static/img/og.png">
+<meta property="og:locale" content="{{ {'en':'en_US','fr':'fr_FR','es':'es_ES','de':'de_DE','it':'it_IT','pt':'pt_PT'}[lang] }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F7F6F2">
+<meta name="csrf-token" content="{{ csrf }}">
+<link rel="icon" href="/static/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/css/site.css?v={{ config.ASSET_V }}">
+{% for item in jsonld %}<script type="application/ld+json">{{ item|tojson }}</script>
+{% endfor %}
+</head>
+<body class="{% block bodyclass %}{% endblock %}">
+<a class="skip" href="#main">{{ t('skip') }}</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="{{ url() }}" aria-label="{{ config.SITE_NAME }}">
+      <img src="/static/img/logo.svg" alt="" width="28" height="28"><span>{{ config.SITE_NAME }}</span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav" data-nav-toggle>
+      <span class="sr">Menu</span><span class="bars" aria-hidden="true"></span>
+    </button>
+    <nav id="nav" class="nav">
+      <a href="{{ url('tools') }}">{{ t('nav_tools') }}</a>
+      <a href="{{ url('pricing') }}">{{ t('nav_pricing') }}</a>
+      <a href="{{ url('blog') }}">{{ t('nav_blog') }}</a>
+      {% if user %}
+        {% if user.is_admin %}<a href="/admin">{{ t('nav_admin') }}</a>{% endif %}
+        <a href="{{ url('dashboard') }}">{{ t('nav_dashboard') }}</a>
+        <form method="post" action="/{{ lang }}/logout" class="inline">
+          <input type="hidden" name="csrf" value="{{ csrf }}"><button class="linkish">{{ t('nav_logout') }}</button>
+        </form>
+      {% else %}
+        <a href="{{ url('login') }}">{{ t('nav_login') }}</a>
+        <a class="btn btn-small" href="{{ url('signup') }}">{{ t('nav_signup') }}</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>
+<main id="main">
+{% block content %}{% endblock %}
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand" href="{{ url() }}"><img src="/static/img/logo.svg" alt="" width="24" height="24"><span>{{ config.SITE_NAME }}</span></a>
+      <p class="muted small">{{ t('footer_note') }}</p>
+      <label class="small muted" for="langsel">Language</label>
+      <select id="langsel" class="lang-select" data-lang-select>
+        {% for lg in langs %}<option value="{{ (alternates or {}).get(lg, '/' ~ lg ~ '/') }}" {% if lg == lang %}selected{% endif %}>{{ lang_name(lg) }}</option>{% endfor %}
+      </select>
+    </div>
+    <div>
+      <h2 class="foot-h">{{ t('footer_product') }}</h2>
+      <a href="{{ url(tool='pdf_to_word') }}">{{ t('tools.pdf_to_word.name') }}</a>
+      <a href="{{ url(tool='image_to_word') }}">{{ t('tools.image_to_word.name') }}</a>
+      <a href="{{ url(tool='word_to_pdf') }}">{{ t('tools.word_to_pdf.name') }}</a>
+      <a href="{{ url(tool='compress') }}">{{ t('tools.compress.name') }}</a>
+      <a href="{{ url('free_converter') }}">{{ t('free_converter.h1') }}</a>
+      <a href="{{ url('tools') }}">{{ t('nav_tools') }}</a>
+    </div>
+    <div>
+      <h2 class="foot-h">{{ t('footer_company') }}</h2>
+      <a href="{{ url('about') }}">{{ t('about') }}</a>
+      <a href="{{ url('pricing') }}">{{ t('nav_pricing') }}</a>
+      <a href="{{ url('faq') }}">{{ t('faq') }}</a>
+      <a href="{{ url('blog') }}">{{ t('nav_blog') }}</a>
+      <a href="{{ url('contact') }}">{{ t('contact') }}</a>
+    </div>
+    <div>
+      <h2 class="foot-h">{{ t('footer_legal') }}</h2>
+      <a href="{{ url('privacy') }}">{{ t('privacy') }}</a>
+      <a href="{{ url('terms') }}">{{ t('terms') }}</a>
+      <a href="{{ url('cookies') }}">{{ t('cookies') }}</a>
+      <a href="{{ url('legal') }}">{{ t('legal_notice') }}</a>
+    </div>
+  </div>
+  <div class="wrap small muted copyright">© {{ config.SITE_NAME }}</div>
+</footer>
+<script src="/static/js/app.js?v={{ config.ASSET_V }}" defer></script>
+</body>
+</html>

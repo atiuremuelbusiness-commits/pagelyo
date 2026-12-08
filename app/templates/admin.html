@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% macro csrf_field() %}<input type="hidden" name="csrf" value="{{ csrf }}">{% endmacro %}
+{% block content %}
+<section class="wrap page-head">
+  <h1>Admin</h1>
+  <nav class="admin-nav">
+    {% for key, label, href in [('dashboard','Statistiques','/admin'),('users','Utilisateurs','/admin/users'),('jobs','Conversions & erreurs','/admin/jobs'),
+      ('payments','Paiements & abonnements','/admin/payments'),('settings','Offres, prix, limites','/admin/settings'),('posts','Blog','/admin/posts'),('messages','Messages','/admin/messages')] %}
+      <a href="{{ href }}" class="{{ 'on' if section == key else '' }}">{{ label }}</a>
+    {% endfor %}
+  </nav>
+</section>
+<div class="wrap">
+{% if section == 'dashboard' %}
+  <div class="kpis">
+    {% for label, v in [('Inscriptions aujourd’hui', s.signups_today), ('Inscriptions 7 j', s.signups_7d), ('Inscriptions 30 j', s.signups_30d),
+      ('Utilisateurs', s.users), ('Actifs 30 j', s.active_30d), ('Conversions aujourd’hui', s.jobs_today), ('Conversions 7 j', s.jobs_7d),
+      ('Conversions réussies', s.jobs_ok), ('Conversions échouées', s.jobs_failed), ('Taux d’échec', s.fail_rate ~ ' %'),
+      ('CA 30 j', '%.2f €'|format(s.revenue_30d)), ('CA total', '%.2f €'|format(s.revenue_total)), ('Abonnements actifs', s.active_subs),
+      ('Gratuit → payant', s.conversion_rate ~ ' %'), ('Pages vues 30 j', s.views_30d), ('Erreurs 7 j', s.errors_7d), ('Messages non traités', s.messages_open)] %}
+      <div class="kpi"><b>{{ v }}</b><span>{{ label }}</span></div>
+    {% endfor %}
+  </div>
+  <div class="dash-grid" style="margin-top:24px">
+    <div class="card"><h2>Par outil</h2><table><thead><tr><th>Outil</th><th>Total</th><th>Échecs</th></tr></thead><tbody>
+      {% for tool, n, failed in by_tool %}<tr><td>{{ tool }}</td><td>{{ n }}</td><td>{{ failed or 0 }}</td></tr>{% endfor %}</tbody></table></div>
+    <div class="card"><h2>Pages vues (14 j)</h2><table><tbody>
+      {% for day, n in daily %}<tr><td>{{ day }}</td><td>{{ n }}</td></tr>{% endfor %}</tbody></table>
+      <h3 style="margin-top:16px">Top pages (30 j)</h3><table><tbody>
+      {% for p, n in top_pages %}<tr><td>{{ p }}</td><td>{{ n }}</td></tr>{% endfor %}</tbody></table></div>
+  </div>
+
+{% elif section == 'users' %}
+  <form method="get" class="row-between" style="max-width:420px;margin-bottom:12px"><input name="q" value="{{ q }}" placeholder="email"><button class="btn btn-small">Chercher</button></form>
+  <div class="card table-wrap"><table><thead><tr><th>E-mail</th><th>Inscrit</th><th>Offre</th><th>Statut Stripe</th><th>Actions</th></tr></thead><tbody>
+  {% for u in users %}
+    <tr><td>{{ u.email }}{% if u.is_admin %} <span class="st">admin</span>{% endif %}</td><td>{{ u.created_at.date() }}</td>
+      <td>{{ u.plan }}</td><td>{{ u.subscription_status or '—' }}</td>
+      <td>
+        <form method="post" action="/admin/users/{{ u.id }}" class="inline">{{ csrf_field() }}<input type="hidden" name="action" value="plan">
+          <select name="plan" style="width:auto;min-height:32px;padding:2px 6px">{% for p in ['free','premium','pro'] %}<option {% if p == u.plan %}selected{% endif %}>{{ p }}</option>{% endfor %}</select>
+          <button class="btn btn-small btn-ghost">OK</button></form>
+        <form method="post" action="/admin/users/{{ u.id }}" class="inline">{{ csrf_field() }}<input type="hidden" name="action" value="toggle_admin"><button class="btn btn-small btn-ghost">admin ±</button></form>
+        <form method="post" action="/admin/users/{{ u.id }}" class="inline">{{ csrf_field() }}<input type="hidden" name="action" value="logout_all"><button class="btn btn-small btn-ghost">déconnecter</button></form>
+        <form method="post" action="/admin/users/{{ u.id }}" class="inline" data-confirm="Supprimer définitivement {{ u.email }} ?">{{ csrf_field() }}<input type="hidden" name="action" value="delete"><button class="btn btn-small btn-danger">supprimer</button></form>
+      </td></tr>
+  {% endfor %}</tbody></table></div>
+
+{% elif section == 'jobs' %}
+  <p>Filtre : <a href="/admin/jobs">tous</a> · <a href="/admin/jobs?status=failed">échecs</a> · <a href="/admin/jobs?status=running">en cours</a></p>
+  <div class="card table-wrap"><table><thead><tr><th>Date</th><th>Outil</th><th>Statut</th><th>Erreur</th><th>Fichiers</th><th>Entrée</th><th>Sortie</th><th>Durée</th><th>Utilisateur</th></tr></thead><tbody>
+  {% for j in jobs %}<tr><td>{{ j.created_at.strftime('%m-%d %H:%M:%S') }}</td><td>{{ j.tool }}</td><td><span class="st st-{{ j.status }}">{{ j.status }}</span></td>
+    <td>{{ j.error }}</td><td>{{ j.files_in }}</td><td>{{ fmt_size(j.bytes_in) }}</td><td>{{ fmt_size(j.bytes_out) }}</td><td>{{ (j.duration_ms / 1000)|round(1) }} s</td><td>{{ j.user_id or 'anonyme' }}</td></tr>{% endfor %}
+  </tbody></table></div>
+  <h2 style="margin-top:28px">Erreurs techniques</h2>
+  <div class="card">{% for e in errors %}<details><summary>{{ e.created_at }} · {{ e.where }} · {{ e.message.split('\n')[0][:140] }}</summary><pre style="white-space:pre-wrap;font-size:.8rem">{{ e.message }}</pre></details>{% else %}<p class="muted">Aucune erreur.</p>{% endfor %}</div>
+
+{% elif section == 'payments' %}
+  <h2>Abonnés</h2>
+  <div class="card table-wrap"><table><thead><tr><th>E-mail</th><th>Offre</th><th>Rythme</th><th>Statut</th><th>Fin de période</th><th>Résiliation prévue</th></tr></thead><tbody>
+  {% for u in subs %}<tr><td>{{ u.email }}</td><td>{{ u.plan }}</td><td>{{ u.plan_interval }}</td><td>{{ u.subscription_status }}</td><td>{{ u.current_period_end or '—' }}</td><td>{{ 'oui' if u.cancel_at_period_end else 'non' }}</td></tr>{% endfor %}
+  </tbody></table></div>
+  <h2 style="margin-top:28px">Paiements</h2>
+  <div class="card table-wrap"><table><thead><tr><th>Date</th><th>E-mail</th><th>Montant</th><th>Statut</th><th>Facture Stripe</th></tr></thead><tbody>
+  {% for p, email in payments %}<tr><td>{{ p.created_at }}</td><td>{{ email or '—' }}</td><td>{{ '%.2f'|format(p.amount / 100) }} {{ p.currency|upper }}</td>
+    <td><span class="st st-{{ 'done' if p.status == 'paid' else 'failed' }}">{{ p.status }}</span></td><td>{{ p.stripe_invoice_id }}</td></tr>{% endfor %}
+  </tbody></table></div>
+
+{% elif section == 'settings' %}
+  {% if saved %}<p class="alert alert-ok">Enregistré.</p>{% endif %}
+  {% if not stripe_on %}<p class="alert">Stripe n’est pas configuré (STRIPE_SECRET_KEY absente) : les prix s’affichent mais le paiement est désactivé.</p>{% endif %}
+  <form method="post" action="/admin/settings" class="form">{{ csrf_field() }}
+    <div class="card"><h2>Prix (TTC, en €)</h2>
+      <p class="small muted">Changer un montant crée un nouveau prix Stripe au prochain paiement ; les abonnés existants gardent leur prix.</p>
+      <div class="opts">
+      {% for key, p in prices.items() %}
+        <label>{{ key }}<input name="price.{{ key }}" value="{{ '%.2f'|format(p.amount / 100) }}" inputmode="decimal"></label>
+        <label class="small">ID prix Stripe ({{ key }})<input name="stripe.{{ key }}" value="{{ p.stripe_price }}" placeholder="price_… (créé automatiquement)"></label>
+      {% endfor %}
+      </div>
+    </div>
+    <div class="card"><h2>Limites par offre</h2><div class="table-wrap"><table>
+      <thead><tr><th>Offre</th><th>Tâches/jour</th><th>Mo max</th><th>Fichiers max</th><th>Pages OCR</th><th>Priorité (0 = haute)</th><th>Lots</th><th>Historique</th></tr></thead><tbody>
+      {% for name, lim in [('anonymous', anon)] + plans|dictsort %}
+      <tr><td>{{ name }}<input type="hidden" name="{{ name }}.present" value="1"></td>
+        {% for f in ['daily_jobs','max_mb','max_files','ocr_pages','priority'] %}<td><input name="{{ name }}.{{ f }}" value="{{ lim[f] }}" inputmode="numeric" style="min-width:70px"></td>{% endfor %}
+        <td><input type="checkbox" name="{{ name }}.batch" {% if lim.batch %}checked{% endif %}></td>
+        <td><input type="checkbox" name="{{ name }}.history" {% if lim.history %}checked{% endif %}></td></tr>
+      {% endfor %}</tbody></table></div></div>
+    <div class="card"><label>Bonus de parrainage (conversions offertes au parrain)<input name="referral_bonus" value="{{ referral_bonus }}" inputmode="numeric"></label></div>
+    <button class="btn">Enregistrer</button>
+  </form>
+
+{% elif section == 'posts' %}
+  <div class="dash-grid">
+    <div class="card"><h2>{{ 'Modifier' if post else 'Nouvel article' }}</h2>
+      <form method="post" action="/admin/posts" class="form">{{ csrf_field() }}
+        <input type="hidden" name="id" value="{{ post.id if post else '' }}">
+        <label>Langue<select name="lang">{% for lg in langs %}<option {% if post and post.lang == lg %}selected{% endif %}>{{ lg }}</option>{% endfor %}</select></label>
+        <label>Titre (balise title)<input name="title" value="{{ post.title if post else '' }}" required maxlength="200"></label>
+        <label>Slug (URL)<input name="slug" value="{{ post.slug if post else '' }}" placeholder="auto depuis le titre"></label>
+        <label>Meta description (≤ 160 caractères conseillés)<input name="description" value="{{ post.description if post else '' }}" maxlength="300"></label>
+        <label>Contenu (Markdown)<textarea name="body_md" rows="16">{{ post.body_md if post else '' }}</textarea></label>
+        <label class="check"><input type="checkbox" name="published" {% if post and post.published %}checked{% endif %}> Publié</label>
+        <button class="btn">Enregistrer</button>
+      </form>
+      {% if post %}<form method="post" action="/admin/posts" data-confirm="Supprimer cet article ?" style="margin-top:12px">{{ csrf_field() }}<input type="hidden" name="id" value="{{ post.id }}"><input type="hidden" name="action" value="delete"><button class="btn btn-small btn-danger">Supprimer</button></form>{% endif %}
+    </div>
+    <div class="card"><h2>Articles</h2><table><tbody>
+      {% for p in posts %}<tr><td>{{ p.lang }}</td><td><a href="/admin/posts?edit={{ p.id }}">{{ p.title }}</a></td><td>{{ 'publié' if p.published else 'brouillon' }}</td>
+        <td>{% if p.published %}<a href="/{{ p.lang }}/blog/{{ p.slug }}" target="_blank" rel="noopener">voir</a>{% endif %}</td></tr>{% endfor %}
+    </tbody></table></div>
+  </div>
+
+{% elif section == 'messages' %}
+  <div class="card table-wrap"><table><thead><tr><th>Date</th><th>Type</th><th>E-mail</th><th>Objet / message</th><th></th></tr></thead><tbody>
+  {% for msg in messages %}<tr style="{{ 'opacity:.55' if msg.handled else '' }}"><td>{{ msg.created_at.strftime('%Y-%m-%d %H:%M') }}</td><td>{{ msg.kind }}</td><td><a href="mailto:{{ msg.email }}">{{ msg.email }}</a></td>
+    <td><strong>{{ msg.subject }}</strong><br><span style="white-space:pre-wrap">{{ msg.body }}</span></td>
+    <td><form method="post" action="/admin/messages/{{ msg.id }}">{{ csrf_field() }}<button class="btn btn-small btn-ghost">{{ 'rouvrir' if msg.handled else 'traité' }}</button></form></td></tr>{% endfor %}
+  </tbody></table></div>
+{% endif %}
+</div>
+{% endblock %}

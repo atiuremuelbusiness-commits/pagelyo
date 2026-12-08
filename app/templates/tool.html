@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% block content %}
+<nav class="wrap crumbs" aria-label="breadcrumb">
+  <a href="{{ url() }}">{{ config.SITE_NAME }}</a> <span>/</span> <a href="{{ url('tools') }}">{{ t('nav_tools') }}</a> <span>/</span> <span>{{ h1 }}</span>
+</nav>
+<section class="wrap tool-head">
+  {{ m.icon(tool, spec.cat) }}
+  <div>
+    <h1>{{ h1 }}</h1>
+    <p class="lead">{{ intro }}</p>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="tool-box" id="tool" data-tool="{{ tool }}">
+    <div class="drop" data-drop tabindex="0" role="button" aria-describedby="drop-hint">
+      <input type="file" id="file-input" accept="{{ tool_cfg.accept }}" {% if spec.combine == 'many' or limits.batch %}multiple{% endif %} hidden>
+      <svg class="drop-icon" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M24 31V9m0 0-8 8m8-8 8 8" /><path d="M8 29v8a3 3 0 0 0 3 3h26a3 3 0 0 0 3-3v-8" /></svg>
+      <p class="drop-title">{{ t('drop_title') }}</p>
+      <p class="muted">{{ t('drop_or') }}</p>
+      <label for="file-input" class="btn">{{ t('drop_button') }}</label>
+      <p id="drop-hint" class="small muted">{{ t('drop_hint', formats=formats, mb=limits.max_mb) }}{% if spec.combine == 'many' %} · {{ t('drop_multi') }}{% endif %}</p>
+    </div>
+
+    <ul class="file-list" data-files hidden></ul>
+    <div class="page-editor" data-editor hidden>
+      <p class="small muted">{{ t('editor_hint') }}</p>
+      <ol class="pages" data-pages></ol>
+    </div>
+
+    <form class="opts" id="opts" data-opts hidden>
+      {% for opt in spec.options %}
+        {% if opt == 'lang' %}
+        <fieldset class="opt"><legend>{{ t('opt_lang') }}</legend>
+          <div class="chips">
+          {% for code in ocr_langs %}
+            <label class="chip"><input type="checkbox" name="lang" value="{{ code }}" {% if code == (lang if lang in ocr_langs else 'en') %}checked{% endif %}><span>{{ lang_name(code) if code in langs else code|upper }}</span></label>
+          {% endfor %}
+          </div>
+          <p class="small muted">{{ t('opt_lang_hint') }}</p>
+        </fieldset>
+        {% elif opt == 'dpi' %}
+        <label class="opt"><span>{{ t('opt_dpi') }}</span>
+          <select name="dpi"><option value="72">72 dpi</option><option value="150" selected>150 dpi</option><option value="300">300 dpi</option><option value="600">600 dpi</option></select></label>
+        {% elif opt == 'pages' %}
+        <label class="opt"><span>{{ t('opt_pages') }}</span><input name="pages" placeholder="{{ t('opt_pages_ph') }}" pattern="[0-9,\- ]*" inputmode="numeric"></label>
+        {% elif opt == 'pagesize' %}
+        <label class="opt"><span>{{ t('opt_pagesize') }}</span>
+          <select name="pagesize"><option value="a4">A4</option><option value="letter">Letter</option><option value="fit">{{ t('opt_fit') }}</option></select></label>
+        {% elif opt == 'orientation' %}
+        <label class="opt"><span>{{ t('opt_orientation') }}</span>
+          <select name="orientation"><option value="auto">{{ t('opt_auto') }}</option><option value="portrait">{{ t('opt_portrait') }}</option><option value="landscape">{{ t('opt_landscape') }}</option></select></label>
+        {% elif opt == 'level' %}
+        <fieldset class="opt"><legend>{{ t('opt_level') }}</legend><div class="seg">
+          {% for lv in ['low', 'medium', 'high'] %}<label><input type="radio" name="level" value="{{ lv }}" {% if lv == 'medium' %}checked{% endif %}><span>{{ t('level_' ~ lv) }}</span></label>{% endfor %}
+        </div></fieldset>
+        {% elif opt == 'split_mode' %}
+        <fieldset class="opt"><legend>{{ t('opt_split_mode') }}</legend><div class="seg">
+          {% for md in ['each', 'ranges', 'extract'] %}<label><input type="radio" name="mode" value="{{ md }}" {% if md == 'each' %}checked{% endif %}><span>{{ t('split_' ~ md) }}</span></label>{% endfor %}
+        </div></fieldset>
+        {% elif opt == 'angle' %}
+        <label class="opt"><span>{{ t('opt_angle') }}</span>
+          <select name="angle"><option value="90">90° ↻</option><option value="180">180°</option><option value="270">90° ↺</option></select></label>
+        {% elif opt == 'ocr_output' %}
+        <fieldset class="opt"><legend>{{ t('opt_ocr_output') }}</legend><div class="seg">
+          <label><input type="radio" name="output" value="pdf" checked><span>{{ t('ocr_pdf') }}</span></label>
+          <label><input type="radio" name="output" value="txt"><span>{{ t('ocr_txt') }}</span></label>
+        </div></fieldset>
+        {% elif opt == 'password' %}
+        <label class="opt"><span>{{ t('opt_password_unlock') if tool == 'unlock' else t('opt_password') }}</span>
+          <input type="password" name="password" autocomplete="new-password" minlength="4" maxlength="128" required></label>
+        {% if tool == 'unlock' %}<p class="note">{{ t('unlock_rights') }}</p>{% endif %}
+        {% elif opt == 'position' %}
+        <label class="opt"><span>{{ t('opt_position') }}</span><select name="position">
+          {% for p in ['bottom-center', 'bottom-right', 'bottom-left', 'top-center', 'top-right', 'top-left'] %}<option value="{{ p }}">{{ t('pos_' ~ p) }}</option>{% endfor %}
+        </select></label>
+        {% elif opt == 'number_format' %}
+        <label class="opt"><span>{{ t('opt_number_format') }}</span><select name="format">
+          <option value="{n}">1, 2, 3</option><option value="{n} / {total}">1 / 10</option><option value="- {n} -">- 1 -</option></select></label>
+        {% elif opt == 'wm_text' %}
+        <label class="opt"><span>{{ t('opt_wm_text') }}</span><input name="text" maxlength="80" value="CONFIDENTIAL" required></label>
+        {% elif opt == 'opacity' %}
+        <label class="opt"><span>{{ t('opt_opacity') }}</span><input type="range" name="opacity" min="0.05" max="1" step="0.05" value="0.25"></label>
+        {% endif %}
+      {% endfor %}
+    </form>
+
+    <div class="actions" data-actions hidden>
+      <button class="btn btn-big" data-start>{{ t('start') if spec.cat in ('convert', 'ocr') else t('start_other') }}</button>
+      <button class="btn btn-ghost" data-reset type="button">{{ t('reset') }}</button>
+    </div>
+
+    <div class="progress" data-progress hidden aria-live="polite">
+      <div class="bar"><span data-bar></span></div>
+      <p data-progress-label class="muted"></p>
+    </div>
+
+    <div class="alert" data-error role="alert" hidden></div>
+
+    <div class="result" data-result hidden>
+      <h2>{{ t('done_title') }}</h2>
+      <p class="muted" data-result-meta></p>
+      <a class="btn btn-big" data-download href="#">{{ t('download') }}</a>
+      <p class="small muted" data-expires></p>
+      <div class="ocr-preview" data-preview hidden>
+        <div class="row-between"><h3>{{ t('preview_text') }}</h3><button class="btn btn-small btn-ghost" data-copy type="button">{{ t('copy') }}</button></div>
+        <pre data-preview-text></pre>
+      </div>
+      <button class="btn btn-ghost" data-reset type="button">{{ t('reset') }}</button>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section prose-narrow">
+  <h2>{{ t('how_title', name=t('tools.' ~ tool ~ '.name')) }}</h2>
+  <ol class="steps">
+    <li>{{ t('step_1') }}</li><li>{{ t('step_2') }}</li><li>{{ t('step_3') }}</li>
+  </ol>
+  <h2>{{ t('faq_title') }}</h2>
+  {{ m.faq_list(faqs) }}
+</section>
+
+<section class="wrap section">
+  <h2>{{ t('related') }}</h2>
+  <div class="tool-grid">{% for tl in related %}{{ m.tool_card(tl) }}{% endfor %}</div>
+</section>
+
+<script type="application/json" id="tool-config">{{ tool_cfg|tojson }}</script>
+<script type="application/json" id="i18n">{{ {
+  'uploading': t('uploading'), 'processing': t('processing'), 'queued': t('queued'), 'queue_pos': t('queue_pos'),
+  'saved': t('saved'), 'not_smaller': t('not_smaller'), 'expires': t('expires'), 'ocr_used': t('ocr_used'),
+  'remove': t('remove'), 'move_up': t('move_up'), 'move_down': t('move_down'), 'copied': t('copied'), 'copy': t('copy'), 'page': t('page'),
+  'rotate_left': t('rotate_left'), 'rotate_right': t('rotate_right'), 'delete_page': t('delete_page'),
+  'restore_page': t('restore_page'), 'merge_ranges': t('opt_pages_ph'), 'generic': t('err_generic'),
+  'errors': t('ui.errors')
+}|tojson }}</script>
+{% endblock %}

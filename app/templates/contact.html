@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="wrap page-head prose-narrow">
+  <h1>{{ t('contact_title') }}</h1>
+  <p class="lead">{{ t('contact_sub') }}</p>
+  {% if sent %}<p class="alert alert-ok" role="status">{{ t('thanks') }}</p>{% endif %}
+  {% if request.query_params.get('e') %}<p class="alert" role="alert">{{ t('err_generic') }}</p>{% endif %}
+  <form class="form card" method="post" action="/{{ lang }}/contact">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    {% if not user %}<label>{{ t('email') }}<input type="email" name="email" required autocomplete="email"></label>{% endif %}
+    <label>{{ t('subject') }}<input name="subject" maxlength="200"></label>
+    <label>{{ t('message') }}<textarea name="message" rows="6" maxlength="5000" required></textarea></label>
+    <button class="btn">{{ t('send') }}</button>
+  </form>
+</section>
+{% endblock %}

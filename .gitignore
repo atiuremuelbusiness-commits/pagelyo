@@ -1,0 +1,10 @@
+.env
+data/
+__pycache__/
+*.pyc
+.pytest_cache/
+tessdata/
+ACCES-DEV.md
+.claude/
+*.db
+.venv/

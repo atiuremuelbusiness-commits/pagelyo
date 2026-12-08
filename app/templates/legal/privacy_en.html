@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="wrap page-head prose prose-narrow">
+{% if legal_note %}<p class="note">{{ legal_note }}</p>{% endif %}
+<h1>Privacy policy</h1>
+<p class="muted small">Last updated: 7 December 2026</p>
+
+<h2>1. Controller</h2>
+<p>{{ config.COMPANY_NAME }}, {{ config.COMPANY_ADDRESS }} ({{ config.COMPANY_ID }}), publisher of {{ config.SITE_NAME }}. Contact: <a href="{{ url('contact') }}">contact form</a> or {{ config.CONTACT_EMAIL }}.</p>
+
+<h2>2. Your files</h2>
+<ul>
+  <li>Uploaded files are used only to perform the conversion you request (performance of the service, Art. 6(1)(b) GDPR).</li>
+  <li>They are processed on our servers by software, with no human involvement, are never sent to third-party AI services and never used to train a model.</li>
+  <li><strong>Original files are deleted as soon as processing ends.</strong> The result can be downloaded for {{ config.FILE_TTL_MINUTES }} minutes and is then deleted automatically. Unprocessed uploads are deleted after {{ config.FILE_TTL_MINUTES }} minutes at most.</li>
+  <li>We keep no copy and no backup of your documents.</li>
+</ul>
+
+<h2>3. Data we process</h2>
+<table>
+<thead><tr><th>Data</th><th>Purpose</th><th>Legal basis</th><th>Retention</th></tr></thead>
+<tbody>
+<tr><td>Email, name (optional), hashed password (scrypt)</td><td>User account</td><td>Contract</td><td>Until the account is deleted</td></tr>
+<tr><td>Conversion metadata (tool, size, duration, status, output file name for Premium history)</td><td>Quotas, history, statistics, error detection</td><td>Contract / legitimate interest</td><td>12 months</td></tr>
+<tr><td>Non-reversible hash of the IP address, rotated daily</td><td>Usage limits for visitors without an account, abuse prevention</td><td>Legitimate interest</td><td>12 months (unusable after the day)</td></tr>
+<tr><td>Subscription data (Stripe identifiers, status, invoices)</td><td>Payment and invoicing</td><td>Contract, legal obligation</td><td>10 years for accounting records</td></tr>
+<tr><td>Messages sent through the form</td><td>Answer your requests</td><td>Legitimate interest</td><td>3 years</td></tr>
+<tr><td>Aggregated page view counters (no cookie, no personal data)</td><td>Audience measurement</td><td>Legitimate interest</td><td>25 months</td></tr>
+</tbody></table>
+
+<h2>4. Recipients and processors</h2>
+<ul>
+  <li>Hosting: {{ config.HOSTING_PROVIDER }} (servers in the European Union).</li>
+  <li>Payments: Stripe Payments Europe Ltd. Card details are entered at Stripe; we never have access to them.</li>
+  <li>Transactional email: the SMTP provider configured by the publisher.</li>
+</ul>
+<p>No data is sold or rented.</p>
+
+<h2>5. Your rights</h2>
+<p>You have the rights of access, rectification, erasure, restriction, objection and portability. From your dashboard you can <strong>download your data</strong> (JSON) and <strong>delete your account</strong> immediately. For any other request, use the <a href="{{ url('contact') }}">contact form</a>; we answer within one month. You may lodge a complaint with your data protection authority (in France: CNIL).</p>
+
+<h2>6. Security</h2>
+<p>Encrypted connection (HTTPS), hashed passwords, checks of the real file type, restricted admin access, technical logs without document content.</p>
+
+<h2>7. Cookies</h2>
+<p>See the <a href="{{ url('cookies') }}">cookie policy</a>: a single, strictly necessary cookie.</p>
+</article>
+{% endblock %}

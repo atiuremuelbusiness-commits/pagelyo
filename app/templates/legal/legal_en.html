@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="wrap page-head prose prose-narrow">
+{% if legal_note %}<p class="note">{{ legal_note }}</p>{% endif %}
+<h1>Legal notice</h1>
+<h2>Publisher</h2>
+<p>{{ config.COMPANY_NAME }}<br>{{ config.COMPANY_ADDRESS }}<br>{{ config.COMPANY_ID }}<br>Contact: {{ config.CONTACT_EMAIL }}</p>
+<p>Publication director: the publisher's legal representative.</p>
+<h2>Hosting</h2>
+<p>{{ config.HOSTING_PROVIDER }}</p>
+<h2>Intellectual property</h2>
+<p>The texts, logo and interface of {{ config.SITE_NAME }} are protected. Documents you process remain your exclusive property.</p>
+<h2>Open-source software</h2>
+<p>The service relies on open-source software, including Tesseract OCR (Apache 2.0), LibreOffice (MPL 2.0), MuPDF/PyMuPDF (AGPL 3.0), pdf2docx (GPL 3.0) and pypdf (BSD). As required by the AGPL 3.0 licence, the application's source code is available to its users: {{ config.SOURCE_URL }}.</p>
+</article>
+{% endblock %}

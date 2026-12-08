@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="wrap page-head">
+  <h1>{{ t('dash_hello', name=user.name or user.email.split('@')[0]) }}</h1>
+  {% if checkout == 'success' %}<p class="alert alert-ok" role="status">{{ t('saved_ok') }}</p>{% endif %}
+  {% if info == 'thanks' %}<p class="alert alert-ok" role="status">{{ t('thanks') }}</p>{% endif %}
+  {% if info == 'delete_confirm' %}<p class="alert" role="alert">{{ t('delete_confirm') }}</p>{% endif %}
+  {% if user.subscription_status == 'past_due' %}<p class="alert" role="alert">{{ t('past_due') }}</p>{% endif %}
+</section>
+<div class="wrap dash-grid">
+  <div class="card">
+    <h2>{{ t('dash_history') }}</h2>
+    {% if not limits.history %}
+      <p class="muted">{{ t('dash_history_free') }}</p>
+      <a class="btn btn-small" href="{{ url('pricing') }}">{{ t('upgrade') }}</a>
+    {% elif not history %}
+      <p class="muted">{{ t('dash_empty') }}</p>
+    {% else %}
+      <div class="table-wrap"><table>
+        <thead><tr><th>{{ t('col_date') }}</th><th>{{ t('col_tool') }}</th><th>{{ t('col_file') }}</th><th>{{ t('col_size') }}</th><th>{{ t('col_status') }}</th></tr></thead>
+        <tbody>
+        {% for j in history %}
+          <tr><td>{{ j.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+            <td><a href="{{ url(tool=j.tool) }}">{{ t('tools.' ~ j.tool ~ '.name') }}</a></td>
+            <td>{{ j.filename or '—' }}</td><td>{{ fmt_size(j.bytes_out) if j.bytes_out else '—' }}</td>
+            <td><span class="st st-{{ j.status }}">{{ t('st_' ~ j.status) }}</span></td></tr>
+        {% endfor %}
+        </tbody></table></div>
+    {% endif %}
+  </div>
+
+  <div style="display:grid;gap:20px">
+    <div class="card">
+      <h2>{{ t('dash_plan') }}</h2>
+      <p><strong>{{ t('plan_' ~ plan) }}</strong>{% if user.plan_interval %} · {{ t('monthly' if user.plan_interval == 'month' else 'yearly') }}{% endif %}</p>
+      <p class="small muted">{{ t('dash_usage', used=used, limit=limits.daily_jobs) }}{% if user.bonus_conversions %} · +{{ user.bonus_conversions }}{% endif %}</p>
+      {% if user.current_period_end and plan != 'free' %}
+        <p class="small">{{ t('ends' if user.cancel_at_period_end else 'renews', date=user.current_period_end.strftime('%Y-%m-%d')) }}</p>
+      {% endif %}
+      {% if user.stripe_customer_id and stripe_on %}
+        <form method="post" action="/{{ lang }}/billing/portal"><input type="hidden" name="csrf" value="{{ csrf }}">
+          <button class="btn btn-small btn-ghost">{{ t('manage') }}</button></form>
+      {% endif %}
+      {% if plan == 'free' %}<a class="btn btn-small" href="{{ url('pricing') }}">{{ t('upgrade') }}</a>{% endif %}
+    </div>
+
+    <div class="card">
+      <h2>{{ t('referral_title') }}</h2>
+      <p class="small">{{ t('referral_text', n=bonus) }}</p>
+      <input id="ref" value="{{ referral_url }}" readonly aria-label="{{ t('referral_title') }}">
+      <p class="small muted" style="margin-top:8px">{{ t('referral_count', n=referrals) }}
+        · <button class="linkish" style="color:var(--accent)" data-copy-target="#ref" data-copied="{{ t('copied') }}">{{ t('copy') }}</button></p>
+    </div>
+
+    <div class="card">
+      <h2>{{ t('feedback_title') }}</h2>
+      <form class="form" method="post" action="/{{ lang }}/contact">
+        <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="kind" value="feedback">
+        <textarea name="message" rows="3" maxlength="5000" required placeholder="{{ t('feedback_ph') }}" aria-label="{{ t('feedback_title') }}"></textarea>
+        <button class="btn btn-small">{{ t('send') }}</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>{{ t('data_title') }}</h2>
+      <p class="small muted">{{ user.email }}</p>
+      <p><a href="/{{ lang }}/account/export">{{ t('export_data') }}</a></p>
+      <form class="form" method="post" action="/{{ lang }}/account/delete" data-confirm="{{ t('delete_confirm') }}">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <label class="small">{{ t('delete_confirm') }}<input name="confirm" required autocomplete="off"></label>
+        <button class="btn btn-small btn-danger">{{ t('delete_account') }}</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

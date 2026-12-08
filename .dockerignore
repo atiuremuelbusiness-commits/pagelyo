@@ -1,0 +1,8 @@
+.env
+data/
+tests/
+docs/
+**/__pycache__
+.git
+.claude
+ACCES-DEV.md
