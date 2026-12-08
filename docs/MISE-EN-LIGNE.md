@@ -50,7 +50,7 @@ Ce sont des ordres de grandeur, pas des devis.
 - [ ] Remplir les variables d'identité légale. Les pages légales affichent sinon « [à compléter] ».
 - [ ] Compléter le **médiateur de la consommation** dans les CGV (`app/templates/legal/terms_fr.html`, mention « [médiateur à compléter] »).
 - [ ] Relire les CGV, la politique de confidentialité, la politique de cookies et les mentions légales (FR et EN). Les versions ES, DE, IT et PT affichent le texte anglais.
-- [ ] Licence : **publier le code source** (dépôt public et `SOURCE_URL`) **ou** acheter une licence commerciale Artifex (PyMuPDF). pdf2docx est GPL-3.0, sans obligation de publication pour un service web, mais à garder en tête si le logiciel est distribué.
+- [x] Licence : code publié sous AGPL-3.0 sur https://github.com/atiuremuelbusiness-commits/pagelyo. Mettre `SOURCE_URL` à ce lien dans le `.env` du serveur. pdf2docx est GPL-3.0, sans obligation de publication pour un service web, mais à garder en tête si le logiciel est distribué.
 - [ ] Ajouter le registre des traitements RGPD et la liste des sous-traitants (hébergeur, Stripe, SMTP) dans la politique de confidentialité.
 - [ ] Vérifier le régime de TVA : prix TTC, franchise en base ou TVA OSS pour les clients européens. Stripe Tax est en option (payant).
 
