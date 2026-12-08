@@ -51,7 +51,7 @@
     "choose": "Elegir {plan}", "get_started": "Empezar", "manage": "Gestionar suscripción",
     "f_jobs": "{n} tareas al día", "f_size": "Archivos de hasta {n} MB", "f_files": "Hasta {n} archivos a la vez", "f_batch": "Conversión por lotes",
     "f_ocr": "OCR de hasta {n} páginas por documento", "f_history": "Historial de conversiones", "f_priority": "Procesamiento prioritario",
-    "skip": "Ir al contenido", "f_noads": "Sin anuncios", "f_all_tools": "Las {n} herramientas",
+    "source_code": "Código fuente (AGPL)", "skip": "Ir al contenido", "f_noads": "Sin anuncios", "f_all_tools": "Las {n} herramientas",
     "pricing_faq_1_q": "¿Puedo cancelar en cualquier momento?", "pricing_faq_1_a": "Sí, con un clic desde tu panel. Premium sigue activo hasta el final del periodo pagado.",
     "pricing_faq_2_q": "¿Qué métodos de pago se aceptan?", "pricing_faq_2_a": "Tarjetas y los métodos que ofrece nuestro proveedor de pagos Stripe en tu país. Nunca vemos ni guardamos el número de tu tarjeta.",
     "pricing_faq_3_q": "¿Recibiré una factura?", "pricing_faq_3_a": "Sí. Se envía una factura por correo tras cada pago y está disponible en la página de suscripción.",

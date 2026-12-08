@@ -89,6 +89,7 @@
       <a href="{{ url('terms') }}">{{ t('terms') }}</a>
       <a href="{{ url('cookies') }}">{{ t('cookies') }}</a>
       <a href="{{ url('legal') }}">{{ t('legal_notice') }}</a>
+      {% if config.SOURCE_URL.startswith('http') %}<a href="{{ config.SOURCE_URL }}" rel="noopener">{{ t('source_code') }}</a>{% endif %}
     </div>
   </div>
   <div class="wrap small muted copyright">© {{ config.SITE_NAME }}</div>

@@ -51,7 +51,7 @@
     "choose": "Choose {plan}", "get_started": "Get started", "manage": "Manage subscription",
     "f_jobs": "{n} tasks per day", "f_size": "Files up to {n} MB", "f_files": "Up to {n} files at once", "f_batch": "Batch conversion",
     "f_ocr": "OCR up to {n} pages per document", "f_history": "Conversion history", "f_priority": "Priority processing",
-    "skip": "Skip to content", "f_noads": "No ads, ever", "f_all_tools": "All {n} tools",
+    "source_code": "Source code (AGPL)", "skip": "Skip to content", "f_noads": "No ads, ever", "f_all_tools": "All {n} tools",
     "pricing_faq_1_q": "Can I cancel at any time?", "pricing_faq_1_a": "Yes. Cancel in one click from your dashboard. Premium stays active until the end of the paid period.",
     "pricing_faq_2_q": "Which payment methods are accepted?", "pricing_faq_2_a": "Cards and the methods offered by our payment provider Stripe in your country. We never see or store your card number.",
     "pricing_faq_3_q": "Do I get an invoice?", "pricing_faq_3_a": "Yes. Invoices are emailed after each payment and are available from the subscription page.",

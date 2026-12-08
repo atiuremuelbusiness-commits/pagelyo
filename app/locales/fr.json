@@ -51,7 +51,7 @@
     "choose": "Choisir {plan}", "get_started": "Commencer", "manage": "Gérer l'abonnement",
     "f_jobs": "{n} tâches par jour", "f_size": "Fichiers jusqu'à {n} Mo", "f_files": "Jusqu'à {n} fichiers à la fois", "f_batch": "Conversion par lots",
     "f_ocr": "OCR jusqu'à {n} pages par document", "f_history": "Historique des conversions", "f_priority": "Traitement prioritaire",
-    "skip": "Aller au contenu", "f_noads": "Sans publicité", "f_all_tools": "Les {n} outils",
+    "source_code": "Code source (AGPL)", "skip": "Aller au contenu", "f_noads": "Sans publicité", "f_all_tools": "Les {n} outils",
     "pricing_faq_1_q": "Puis-je résilier à tout moment ?", "pricing_faq_1_a": "Oui, en un clic depuis votre tableau de bord. Premium reste actif jusqu'à la fin de la période payée.",
     "pricing_faq_2_q": "Quels moyens de paiement sont acceptés ?", "pricing_faq_2_a": "Les cartes bancaires et les moyens proposés par notre prestataire de paiement Stripe dans votre pays. Nous ne voyons ni ne conservons jamais votre numéro de carte.",
     "pricing_faq_3_q": "Vais-je recevoir une facture ?", "pricing_faq_3_a": "Oui. Une facture est envoyée par e-mail après chaque paiement et reste disponible depuis la page d'abonnement.",

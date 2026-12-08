@@ -51,7 +51,7 @@
     "choose": "Scegli {plan}", "get_started": "Inizia", "manage": "Gestisci abbonamento",
     "f_jobs": "{n} operazioni al giorno", "f_size": "File fino a {n} MB", "f_files": "Fino a {n} file alla volta", "f_batch": "Conversione in blocco",
     "f_ocr": "OCR fino a {n} pagine per documento", "f_history": "Cronologia conversioni", "f_priority": "Elaborazione prioritaria",
-    "skip": "Vai al contenuto", "f_noads": "Nessuna pubblicità", "f_all_tools": "Tutti i {n} strumenti",
+    "source_code": "Codice sorgente (AGPL)", "skip": "Vai al contenuto", "f_noads": "Nessuna pubblicità", "f_all_tools": "Tutti i {n} strumenti",
     "pricing_faq_1_q": "Posso annullare in qualsiasi momento?", "pricing_faq_1_a": "Sì, con un clic dal tuo pannello. Premium resta attivo fino alla fine del periodo pagato.",
     "pricing_faq_2_q": "Quali metodi di pagamento sono accettati?", "pricing_faq_2_a": "Carte e i metodi offerti dal nostro fornitore di pagamenti Stripe nel tuo paese. Non vediamo né conserviamo mai il numero della tua carta.",
     "pricing_faq_3_q": "Riceverò una fattura?", "pricing_faq_3_a": "Sì. Dopo ogni pagamento ricevi una fattura via e-mail, disponibile anche nella pagina dell'abbonamento.",

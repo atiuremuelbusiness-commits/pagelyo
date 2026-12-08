@@ -51,7 +51,7 @@
     "choose": "{plan} wählen", "get_started": "Loslegen", "manage": "Abo verwalten",
     "f_jobs": "{n} Aufgaben pro Tag", "f_size": "Dateien bis {n} MB", "f_files": "Bis zu {n} Dateien gleichzeitig", "f_batch": "Stapelverarbeitung",
     "f_ocr": "OCR bis {n} Seiten pro Dokument", "f_history": "Verlauf der Umwandlungen", "f_priority": "Bevorzugte Verarbeitung",
-    "skip": "Zum Inhalt springen", "f_noads": "Keine Werbung", "f_all_tools": "Alle {n} Werkzeuge",
+    "source_code": "Quellcode (AGPL)", "skip": "Zum Inhalt springen", "f_noads": "Keine Werbung", "f_all_tools": "Alle {n} Werkzeuge",
     "pricing_faq_1_q": "Kann ich jederzeit kündigen?", "pricing_faq_1_a": "Ja, mit einem Klick in Ihrem Konto. Premium bleibt bis zum Ende des bezahlten Zeitraums aktiv.",
     "pricing_faq_2_q": "Welche Zahlungsarten werden akzeptiert?", "pricing_faq_2_a": "Karten und die Zahlungsarten, die unser Zahlungsdienstleister Stripe in Ihrem Land anbietet. Wir sehen und speichern Ihre Kartennummer nie.",
     "pricing_faq_3_q": "Bekomme ich eine Rechnung?", "pricing_faq_3_a": "Ja. Nach jeder Zahlung wird eine Rechnung per E-Mail gesendet; sie ist auch auf der Abo-Seite verfügbar.",
