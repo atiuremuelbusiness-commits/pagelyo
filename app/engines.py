@@ -290,7 +290,7 @@ def split(inputs, out, opts, progress):
     return {"file": _zip(files, out / f"{_stem(src)}-split.zip"), "count": len(files)}
 
 
-def organize(inputs, out, opts, progress):
+def organize(inputs, out, opts, progress, suffix="organized"):
     """opts.pages = [{"n": 1-based source page, "rotate": 0|90|180|270}, ...] in the wanted order.
     Pages left out are deleted."""
     src = inputs[0]
@@ -311,7 +311,7 @@ def organize(inputs, out, opts, progress):
             page.set_rotation((page.rotation + rot) % 360)
     if not result.page_count:
         raise EngineError("no_pages_left")
-    target = out / f"{_stem(src)}-organized.pdf"
+    target = out / f"{_stem(src)}-{suffix}.pdf"
     result.save(target, garbage=3, deflate=True)
     progress(1)
     return {"file": target, "pages": result.page_count}
@@ -323,7 +323,7 @@ def rotate(inputs, out, opts, progress):
     with _open_pdf(src) as doc:
         plan = [{"n": n + 1, "rotate": angle if n in set(parse_pages(opts.get("pages"), doc.page_count)) else 0}
                 for n in range(doc.page_count)]
-    return organize(inputs, out, {"pages": plan}, progress)
+    return organize(inputs, out, {"pages": plan}, progress, suffix="rotated")
 
 
 # ---------------------------------------------------------------- Compress
