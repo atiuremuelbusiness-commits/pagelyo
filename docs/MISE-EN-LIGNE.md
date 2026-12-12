@@ -47,8 +47,8 @@ Ce sont des ordres de grandeur, pas des devis.
 ### Juridique (à faire valider par un professionnel, aucune conformité n'est garantie ici)
 
 - [ ] Vérifier la disponibilité du nom « Papyfy » : recherche de marques INPI / EUIPO / WIPO dans les classes 9 et 42, et nom de domaine. **Rien n'a été vérifié juridiquement.** Le site s'appelait d'abord « Pagelyo ». Ce nom a été abandonné le 12/12/2026, car pagelyo.com appartient déjà à un SaaS en activité. Pour « Papyfy », au 12/12/2026 : papyfy.com et papyfy.fr sont libres, et une recherche web ne trouve aucun produit de ce nom. **À faire :** rechercher « Papyfy » sur data.inpi.fr et sur tmdn.org/tmview, puis réserver le domaine.
-- [ ] Remplir les variables d'identité légale. Les pages légales affichent sinon « [à compléter] ».
-- [ ] Compléter le **médiateur de la consommation** dans les CGV (`app/templates/legal/terms_fr.html`, mention « [médiateur à compléter] »).
+- [x] Identité légale remplie le 12/12/2026 dans le `.env` local : EI Tinirau ATIU, SIRET, adresse, téléphone, TVA non applicable (art. 293 B), directeur de la publication. Recopier ces lignes dans le `.env` du serveur. Reste `HOSTING_PROVIDER` (dépend du VPS choisi).
+- [ ] Médiateur CM2C indiqué (variable `MEDIATOR`). **À confirmer auprès du CM2C** : l'adhésion du 18/11/2026 a été prise pour VisioClaira. Vérifier qu'elle couvre aussi le site Papyfy (même SIRET), sinon le déclarer.
 - [ ] Relire les CGV, la politique de confidentialité, la politique de cookies et les mentions légales (FR et EN). Les versions ES, DE, IT et PT affichent le texte anglais.
 - [x] Licence : code publié sous AGPL-3.0 sur https://github.com/atiuremuelbusiness-commits/papyfy. Mettre `SOURCE_URL` à ce lien dans le `.env` du serveur. pdf2docx est GPL-3.0, sans obligation de publication pour un service web, mais à garder en tête si le logiciel est distribué.
 - [ ] Ajouter le registre des traitements RGPD et la liste des sous-traitants (hébergeur, Stripe, SMTP) dans la politique de confidentialité.
