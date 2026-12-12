@@ -27,7 +27,7 @@
 
 ## Remboursement, litige, annulation
 
-Ces opérations se font **dans le tableau de bord Stripe**. Le webhook met ensuite automatiquement à jour l'abonnement côté Pagelyo :
+Ces opérations se font **dans le tableau de bord Stripe**. Le webhook met ensuite automatiquement à jour l'abonnement côté Papyfy :
 
 - une annulation laisse le Premium actif jusqu'à la fin de la période payée ;
 - un échec de paiement fait passer l'abonnement en `past_due`, et le Premium est conservé pendant la période de relance de Stripe.

@@ -9,7 +9,7 @@ from itsdangerous import BadSignature, SignatureExpired, URLSafeTimedSerializer
 from . import config
 from .db import User, now
 
-log = logging.getLogger("pagelyo.auth")
+log = logging.getLogger("papyfy.auth")
 EMAIL_RE = re.compile(r"^[^@\s]{1,64}@[^@\s]{1,190}\.[A-Za-z]{2,24}$")
 _reset = URLSafeTimedSerializer(config.SECRET_KEY, salt="password-reset")
 

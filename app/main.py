@@ -19,7 +19,7 @@ from .db import Job, Message, PageView, Post, SessionLocal, User, get_setting, i
 from .i18n import LANGS, PAGES, t
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
-log = logging.getLogger("pagelyo")
+log = logging.getLogger("papyfy")
 HERE = Path(__file__).parent
 
 app = FastAPI(title=f"{config.SITE_NAME} API", docs_url="/api/docs" if not config.PROD else None,
@@ -463,7 +463,7 @@ def export_data(request: Request, lang: str):
                          for m in db.scalars(select(Message).where(Message.email == user.email))],
         }
     return Response(json.dumps(data, indent=2, ensure_ascii=False), media_type="application/json",
-                    headers={"Content-Disposition": 'attachment; filename="pagelyo-data.json"'})
+                    headers={"Content-Disposition": 'attachment; filename="papyfy-data.json"'})
 
 
 @app.post("/{lang}/account/delete", include_in_schema=False)

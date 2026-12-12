@@ -1,4 +1,4 @@
-# Pagelyo : architecture technique
+# Papyfy : architecture technique
 
 ## Décisions (prises de façon autonome, justifiées)
 

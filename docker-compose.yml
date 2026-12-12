@@ -4,7 +4,7 @@ services:
     restart: unless-stopped
     env_file: .env
     environment:
-      DATABASE_URL: postgresql+psycopg://pagelyo:${POSTGRES_PASSWORD}@db:5432/pagelyo
+      DATABASE_URL: postgresql+psycopg://papyfy:${POSTGRES_PASSWORD}@db:5432/papyfy
       DATA_DIR: /data
     volumes:
       - tmpdata:/data          # temporary files only (auto-deleted)
@@ -17,13 +17,13 @@ services:
     image: postgres:17-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_USER: pagelyo
-      POSTGRES_DB: pagelyo
+      POSTGRES_USER: papyfy
+      POSTGRES_DB: papyfy
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U pagelyo"]
+      test: ["CMD-SHELL", "pg_isready -U papyfy"]
       interval: 5s
       retries: 10
 

@@ -1,6 +1,6 @@
-# Pagelyo — convertisseur PDF & image en ligne
+# Papyfy — convertisseur PDF & image en ligne
 
-Pagelyo est un SaaS de conversion de documents, disponible en 6 langues (FR, EN, ES, DE, IT, PT). Il propose 18 outils :
+Papyfy est un SaaS de conversion de documents, disponible en 6 langues (FR, EN, ES, DE, IT, PT). Il propose 18 outils :
 
 - **Conversions :** PDF → Word (avec OCR si le PDF est scanné), image → Word (OCR), Word → PDF, PDF → JPG/PNG, image → PDF.
 - **Organisation :** fusionner, diviser, compresser, organiser les pages, pivoter.
@@ -50,7 +50,7 @@ uvicorn app.main:app --reload --port 8000
 - L'API interactive est sur http://localhost:8000/api/docs (en développement seulement).
 - Le compte dont l'e-mail correspond à `ADMIN_EMAIL` devient administrateur à sa prochaine connexion. Le tableau de bord est sur `/admin`.
 
-> Windows : si le dossier Documents est protégé (« accès contrôlé aux dossiers »), mettez `DATA_DIR` sur un dossier autorisé, par exemple `C:/Users/<vous>/AppData/Local/pagelyo-dev`.
+> Windows : si le dossier Documents est protégé (« accès contrôlé aux dossiers »), mettez `DATA_DIR` sur un dossier autorisé, par exemple `C:/Users/<vous>/AppData/Local/papyfy-dev`.
 
 ## Tests
 
@@ -63,7 +63,7 @@ python -m pytest tests -q
 
 ## Licence
 
-Le code de Pagelyo est publié sous licence **GNU AGPL-3.0** (voir [LICENSE](LICENSE)), comme l'exige PyMuPDF. Toute version modifiée exploitée en ligne doit, elle aussi, publier son code source.
+Le code de Papyfy est publié sous licence **GNU AGPL-3.0** (voir [LICENSE](LICENSE)), comme l'exige PyMuPDF. Toute version modifiée exploitée en ligne doit, elle aussi, publier son code source.
 
 ### Pourquoi cette licence
 

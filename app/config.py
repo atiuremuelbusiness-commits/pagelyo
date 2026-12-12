@@ -29,13 +29,13 @@ ENV = env("APP_ENV", "development")
 ASSET_V = str(int(max((p.stat().st_mtime for p in (ROOT / "app" / "static").rglob("*") if p.is_file()), default=0)))
 PROD = ENV == "production"
 BASE_URL = env("BASE_URL", "http://localhost:8000").rstrip("/")
-SITE_NAME = env("SITE_NAME", "Pagelyo")
+SITE_NAME = env("SITE_NAME", "Papyfy")
 SECRET_KEY = env("SECRET_KEY") or ("" if PROD else "dev-" + secrets.token_hex(16))
 if PROD and len(SECRET_KEY) < 32:
     raise RuntimeError("SECRET_KEY (32+ chars) is required in production")
 
 DATA_DIR = Path(env("DATA_DIR", str(ROOT / "data")))
-DATABASE_URL = env("DATABASE_URL", f"sqlite:///{(DATA_DIR / 'pagelyo.db').as_posix()}")
+DATABASE_URL = env("DATABASE_URL", f"sqlite:///{(DATA_DIR / 'papyfy.db').as_posix()}")
 TMP_DIR = Path(env("TMP_DIR", str(DATA_DIR / "tmp")))
 FILE_TTL_MINUTES = int(env("FILE_TTL_MINUTES", "60"))
 WORKERS = int(env("WORKERS", "2"))

@@ -1,4 +1,4 @@
-# Kit marketing Pagelyo
+# Kit marketing Papyfy
 
 > Aucun chiffre de volume de recherche ni de part de marché n'est inventé ici. Les volumes de mots-clés sont à mesurer avec Google Search Console après le lancement, ou avec un outil comme Google Keyword Planner. Les informations sur les concurrents viennent de connaissances générales et **doivent être revérifiées sur leurs sites** : prix et limites changent souvent.
 
@@ -63,10 +63,10 @@ Ensuite, traduire les articles qui marchent le mieux dans les 5 autres langues.
 
 Formats de vidéos courtes, filmées en écran plus téléphone :
 
-1. **« Ton prof t'a envoyé une photo de tableau ? »** Photo floue, puis Pagelyo, puis tableau Word propre. Texte à l'écran : « 10 secondes. Gratuit. »
+1. **« Ton prof t'a envoyé une photo de tableau ? »** Photo floue, puis Papyfy, puis tableau Word propre. Texte à l'écran : « 10 secondes. Gratuit. »
 2. **« Ce PDF fait 25 Mo, Gmail le refuse »**, puis compression, puis « 3,1 Mo », puis envoi.
 3. **« Remets ces pages dans l'ordre »** : glisser-déposer dans l'éditeur de pages.
-4. **« Où vont tes fichiers ? »** Pagelyo les supprime : montrer le message d'expiration.
+4. **« Où vont tes fichiers ? »** Papyfy les supprime : montrer le message d'expiration.
 
 Légendes types :
 
@@ -77,13 +77,13 @@ Légendes types :
 
 - Chaque compte a un lien `/signup?ref=CODE`, visible dans son tableau de bord.
 - Chaque ami inscrit offre **50 conversions bonus** au parrain (réglable dans l'admin).
-- Message de partage suggéré : « J'utilise Pagelyo pour convertir mes PDF et photos en Word. Gratuit, sans pub : [lien] »
+- Message de partage suggéré : « J'utilise Papyfy pour convertir mes PDF et photos en Word. Gratuit, sans pub : [lien] »
 
 ## 7. E-mails (modèles)
 
 **Bienvenue** (à brancher sur votre SMTP ou outil d'e-mailing)
 
-> Objet : Bienvenue sur Pagelyo
+> Objet : Bienvenue sur Papyfy
 > Bonjour {{prénom}}, votre compte est prêt. Astuce : pour une photo de document, choisissez la langue du texte avant de convertir, le résultat est bien meilleur. Bonne conversion !
 
 **Relance quota atteint**
@@ -103,7 +103,7 @@ Légendes types :
 **Meta / TikTok (vidéo)**
 
 - Accroche : « Arrête de retaper tes documents. »
-- Texte : « Prends en photo, dépose sur Pagelyo, récupère un Word modifiable. »
+- Texte : « Prends en photo, dépose sur Papyfy, récupère un Word modifiable. »
 - Bouton : « Essayer gratuitement »
 
 **Suivi :** ajoutez des paramètres UTM (`?utm_source=…&utm_campaign=…`) aux liens. Les statistiques internes de l'admin comptent les pages vues sans cookie, mais n'attribuent pas les sources.

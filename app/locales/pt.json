@@ -9,7 +9,7 @@
     "hero_cta": "Escolher uma ferramenta", "hero_cta2": "Ver preços",
     "trust_1": "Ficheiros apagados em {ttl} minutos", "trust_2": "Sem registo", "trust_3": "Transferência cifrada (HTTPS)",
     "home_popular": "Ferramentas populares", "home_all": "Ver as {n} ferramentas",
-    "home_why": "Porquê a Pagelyo", "why_1_t": "Resultados editáveis", "why_1_d": "Ficheiros Word realmente editáveis: parágrafos, títulos e tabelas são reconstruídos, não colados como imagem.",
+    "home_why": "Porquê a Papyfy", "why_1_t": "Resultados editáveis", "why_1_d": "Ficheiros Word realmente editáveis: parágrafos, títulos e tabelas são reconstruídos, não colados como imagem.",
     "why_2_t": "OCR real em mais de 6 línguas", "why_2_d": "Digitalizações e fotos tornam-se texto em português, inglês, francês, espanhol, alemão e italiano.",
     "why_3_t": "Privado por conceção", "why_3_d": "Ficheiros processados nos nossos próprios servidores, nunca vendidos nem usados para treinar IA, e apagados automaticamente.",
     "why_4_t": "Preços simples", "why_4_d": "Grátis para o dia a dia. Premium para ficheiros grandes, lotes e OCR de documentos longos.",
@@ -75,7 +75,7 @@
     "delete_confirm": "Isto apaga definitivamente a sua conta e o histórico. As subscrições ativas são canceladas. Escreva DELETE para confirmar.",
     "feedback_title": "Ajude-nos a melhorar", "feedback_ph": "O que devemos melhorar ou acrescentar?", "send": "Enviar", "thanks": "Obrigado, mensagem recebida.",
     "contact_title": "Contacte-nos", "contact_sub": "Uma pergunta, um erro, uma parceria? Respondemos em 2 dias úteis.",
-    "subject": "Assunto", "message": "Mensagem", "about_title": "Sobre a Pagelyo",
+    "subject": "Assunto", "message": "Mensagem", "about_title": "Sobre a Papyfy",
     "faq_page_title": "Perguntas frequentes", "blog_title": "Blog", "blog_sub": "Guias e dicas para trabalhar com documentos PDF.", "read_more": "Ler",
     "footer_product": "Produto", "footer_company": "Empresa", "footer_legal": "Legal", "privacy": "Privacidade", "terms": "Termos",
     "cookies": "Cookies", "legal_notice": "Informação legal", "about": "Sobre", "contact": "Contacto", "faq": "FAQ",
@@ -177,7 +177,7 @@
     ["Existe uma API?", "O próprio site usa uma API HTTP documentada. Estão previstas chaves de API públicas para programadores."]
   ],
   "about": [
-    "A Pagelyo é uma caixa de ferramentas online para documentos PDF, Word e imagens, pensada para quem só quer um documento bem convertido, depressa, sem instalar software e sem se preocupar com o destino dos seus ficheiros.",
+    "A Papyfy é uma caixa de ferramentas online para documentos PDF, Word e imagens, pensada para quem só quer um documento bem convertido, depressa, sem instalar software e sem se preocupar com o destino dos seus ficheiros.",
     "Processamos os ficheiros nos nossos próprios servidores com motores open source comprovados: Tesseract para reconhecimento de texto, LibreOffice para Word e MuPDF para PDF. Nenhum documento é enviado a serviços de IA de terceiros.",
     "As nossas regras são simples: os ficheiros são apagados automaticamente, ninguém os lê, nada é vendido. O plano gratuito cobre o dia a dia; o Premium financia o serviço."
   ]

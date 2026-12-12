@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-_tmp = Path(tempfile.mkdtemp(prefix="pagelyo-test-"))
+_tmp = Path(tempfile.mkdtemp(prefix="papyfy-test-"))
 os.environ.setdefault("TMP_DIR", str(_tmp / "tmp"))
 os.environ.setdefault("DATABASE_URL", f"sqlite:///{_tmp / 'test.db'}")
 os.environ.setdefault("SECRET_KEY", "test-secret-key-test-secret-key-0123456789")

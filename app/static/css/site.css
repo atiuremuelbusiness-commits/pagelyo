@@ -1,4 +1,4 @@
-/* Pagelyo – design system. Warm paper, ink, one deep green accent. System fonts only (no third-party requests). */
+/* Papyfy – design system. Warm paper, ink, one deep green accent. System fonts only (no third-party requests). */
 :root {
   --paper: #F7F6F2; --surface: #FFFFFF; --ink: #16181D; --ink-2: #2B2F38; --muted: #5E636E; --line: #E3E1DA; --line-2: #D3D0C6;
   --accent: #0E6B5C; --accent-hover: #0A5247; --accent-soft: #E2EFEA; --danger: #A8321E; --danger-soft: #FBECE8; --ok: #1F7A3E;

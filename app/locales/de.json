@@ -9,7 +9,7 @@
     "hero_cta": "Werkzeug wählen", "hero_cta2": "Preise ansehen",
     "trust_1": "Dateien nach {ttl} Minuten gelöscht", "trust_2": "Ohne Registrierung", "trust_3": "Verschlüsselte Übertragung (HTTPS)",
     "home_popular": "Beliebte Werkzeuge", "home_all": "Alle {n} Werkzeuge ansehen",
-    "home_why": "Warum Pagelyo", "why_1_t": "Bearbeitbare Ergebnisse", "why_1_d": "Echte Word-Dateien: Absätze, Überschriften und Tabellen werden neu aufgebaut, nicht als Bild eingefügt.",
+    "home_why": "Warum Papyfy", "why_1_t": "Bearbeitbare Ergebnisse", "why_1_d": "Echte Word-Dateien: Absätze, Überschriften und Tabellen werden neu aufgebaut, nicht als Bild eingefügt.",
     "why_2_t": "Echte OCR in über 6 Sprachen", "why_2_d": "Scans und Fotos werden zu Text auf Deutsch, Englisch, Französisch, Spanisch, Italienisch und Portugiesisch.",
     "why_3_t": "Datenschutz von Grund auf", "why_3_d": "Verarbeitung auf unseren eigenen Servern, kein Verkauf, kein KI-Training, automatische Löschung.",
     "why_4_t": "Einfache Preise", "why_4_d": "Kostenlos für den Alltag. Premium für große Dateien, Stapelverarbeitung und OCR langer Dokumente.",
@@ -75,7 +75,7 @@
     "delete_confirm": "Dies löscht Ihr Konto und Ihren Verlauf endgültig. Aktive Abos werden gekündigt. Geben Sie DELETE zur Bestätigung ein.",
     "feedback_title": "Helfen Sie uns besser zu werden", "feedback_ph": "Was sollten wir verbessern oder hinzufügen?", "send": "Senden", "thanks": "Danke, Nachricht erhalten.",
     "contact_title": "Kontakt", "contact_sub": "Eine Frage, ein Fehler, eine Partnerschaft? Wir antworten innerhalb von 2 Werktagen.",
-    "subject": "Betreff", "message": "Nachricht", "about_title": "Über Pagelyo",
+    "subject": "Betreff", "message": "Nachricht", "about_title": "Über Papyfy",
     "faq_page_title": "FAQ", "blog_title": "Blog", "blog_sub": "Anleitungen und Tipps rund um PDF-Dokumente.", "read_more": "Lesen",
     "footer_product": "Produkt", "footer_company": "Unternehmen", "footer_legal": "Rechtliches", "privacy": "Datenschutz", "terms": "AGB",
     "cookies": "Cookies", "legal_notice": "Impressum", "about": "Über uns", "contact": "Kontakt", "faq": "FAQ",
@@ -177,7 +177,7 @@
     ["Gibt es eine API?", "Die Website nutzt selbst eine dokumentierte HTTP-API. Öffentliche API-Schlüssel für Entwickler sind geplant."]
   ],
   "about": [
-    "Pagelyo ist ein Online-Werkzeugkasten für PDF-, Word- und Bilddokumente – für alle, die ein Dokument einfach korrekt und schnell umwandeln möchten, ohne Software zu installieren und ohne Sorge um ihre Dateien.",
+    "Papyfy ist ein Online-Werkzeugkasten für PDF-, Word- und Bilddokumente – für alle, die ein Dokument einfach korrekt und schnell umwandeln möchten, ohne Software zu installieren und ohne Sorge um ihre Dateien.",
     "Wir verarbeiten Dateien auf unseren eigenen Servern mit bewährten Open-Source-Engines: Tesseract für Texterkennung, LibreOffice für Word-Dokumente und MuPDF für PDF. Kein Dokument wird an KI-Dienste Dritter gesendet.",
     "Unsere Regeln sind einfach: Dateien werden automatisch gelöscht, niemand liest sie, nichts wird verkauft. Der kostenlose Tarif deckt den Alltag ab; Premium finanziert den Dienst."
   ]

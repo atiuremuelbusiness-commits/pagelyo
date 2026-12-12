@@ -1,4 +1,4 @@
-/* Pagelyo front-end: navigation, uploader, options, page editor, job polling. No dependencies. */
+/* Papyfy front-end: navigation, uploader, options, page editor, job polling. No dependencies. */
 (function () {
   "use strict";
   const $ = (sel, root = document) => root.querySelector(sel);

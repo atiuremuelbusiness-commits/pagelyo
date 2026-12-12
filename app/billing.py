@@ -8,7 +8,7 @@ from sqlalchemy import select
 from . import config
 from .db import Job, Payment, User, count, get_setting, now, set_setting
 
-log = logging.getLogger("pagelyo.billing")
+log = logging.getLogger("papyfy.billing")
 stripe.api_key = config.STRIPE_SECRET_KEY
 
 ACTIVE = {"active", "trialing"}

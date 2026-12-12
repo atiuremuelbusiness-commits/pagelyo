@@ -21,7 +21,7 @@ Cible recommandée : **un VPS Linux** (par exemple Hetzner CX22 : 2 vCPU, 4 Go d
 ## 2. Application
 
 ```bash
-git clone <votre dépôt> pagelyo && cd pagelyo
+git clone <votre dépôt> papyfy && cd papyfy
 cp .env.example .env && nano .env      # remplir TOUTES les valeurs « Required »
 docker compose up -d --build
 docker compose logs -f app             # vérifier « Application startup complete »
@@ -58,7 +58,7 @@ Il faut un fournisseur SMTP : Brevo (offre gratuite à 300 e-mails/jour), Mailje
 - **Base de données :** une sauvegarde quotidienne par cron, à conserver hors du serveur (Hetzner Storage Box, Backblaze B2…) :
 
   ```bash
-  docker compose exec -T postgres pg_dump -U pagelyo pagelyo | gzip > /backup/pagelyo-$(date +%F).sql.gz
+  docker compose exec -T postgres pg_dump -U papyfy papyfy | gzip > /backup/papyfy-$(date +%F).sql.gz
   ```
 
 - **Fichiers des utilisateurs :** rien à sauvegarder. Ils sont temporaires et supprimés après `FILE_TTL_MINUTES`.

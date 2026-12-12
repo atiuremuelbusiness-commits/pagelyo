@@ -61,7 +61,7 @@ Vérifié aussi dans le navigateur : une facture en français, avec un titre en 
 
 ## Ce qui demande une intervention extérieure
 
-1. **Licence AGPL (PyMuPDF)** : réglé le 08/12/2026. Le code est publié sous AGPL-3.0 sur https://github.com/atiuremuelbusiness-commits/pagelyo, avec un lien depuis le pied de page et les mentions légales (`SOURCE_URL`). À chaque mise à jour du site en ligne, il faut aussi pousser le code sur GitHub.
-2. **Juridique** : identité de l'entreprise, médiateur de la consommation, relecture des CGV et de la politique de confidentialité, vérification de la marque et du domaine « Pagelyo ».
+1. **Licence AGPL (PyMuPDF)** : réglé le 08/12/2026. Le code est publié sous AGPL-3.0 sur https://github.com/atiuremuelbusiness-commits/papyfy, avec un lien depuis le pied de page et les mentions légales (`SOURCE_URL`). À chaque mise à jour du site en ligne, il faut aussi pousser le code sur GitHub.
+2. **Juridique** : identité de l'entreprise, médiateur de la consommation, relecture des CGV et de la politique de confidentialité, vérification de la marque et du domaine « Papyfy ».
 3. **Comptes à créer (par vous)** : VPS, domaine, Stripe, SMTP. Voir MISE-EN-LIGNE.md.
 4. **OCR** : relancer `pytest` une fois sur le serveur Docker (autre version de Tesseract, celle de Debian), puis essayer quelques vraies photos de documents.

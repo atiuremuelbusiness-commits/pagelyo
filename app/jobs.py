@@ -22,7 +22,7 @@ from sqlalchemy import update
 from . import config, engines, tools
 from .db import ErrorLog, Job, SessionLocal, now
 
-log = logging.getLogger("pagelyo.jobs")
+log = logging.getLogger("papyfy.jobs")
 
 UPLOADS = {}  # file_id -> {owner, name, kind, size, path, pages, created}
 RUNTIME = {}  # job_id -> {owner, progress, result, out_dir, created}
