@@ -22,7 +22,7 @@
 
 <h2>5. Offres payantes</h2>
 <ul>
-  <li>Offres : Premium mensuel ({{ "%.2f"|format(prices.premium_month.amount / 100) }} € TTC/mois), Premium annuel ({{ "%.2f"|format(prices.premium_year.amount / 100) }} € TTC/an), Pro ({{ "%.2f"|format(prices.pro_month.amount / 100) }} € TTC/mois). Les prix en vigueur sont ceux affichés sur la page <a href="{{ url('pricing') }}">Tarifs</a> au moment de la souscription.</li>
+  <li>Offres : Premium mensuel ({{ "%.2f"|format(prices.premium_month.amount / 100) }} €/mois), Premium annuel ({{ "%.2f"|format(prices.premium_year.amount / 100) }} €/an), Pro ({{ "%.2f"|format(prices.pro_month.amount / 100) }} €/mois). {{ config.VAT_NOTE }} Les prix en vigueur sont ceux affichés sur la page <a href="{{ url('pricing') }}">Tarifs</a> au moment de la souscription.</li>
   <li>Le paiement est réalisé par carte via Stripe. L'abonnement est reconduit tacitement à chaque échéance jusqu'à résiliation.</li>
   <li><strong>Résiliation</strong> : à tout moment depuis le tableau de bord (« Gérer l'abonnement »). Elle prend effet à la fin de la période en cours, déjà payée ; aucun prorata n'est remboursé sauf obligation légale.</li>
   <li>En cas d'échec de paiement, Stripe effectue de nouvelles tentatives ; à défaut, le compte repasse à l'offre gratuite.</li>
@@ -40,7 +40,7 @@
 <p>Voir la <a href="{{ url('privacy') }}">politique de confidentialité</a>.</p>
 
 <h2>9. Médiation et droit applicable</h2>
-<p>Droit français. En cas de litige, le consommateur peut recourir gratuitement au médiateur de la consommation : [médiateur à compléter]. À défaut d'accord amiable, les tribunaux compétents sont ceux prévus par la loi.</p>
+<p>Droit français. En cas de litige, le consommateur peut recourir gratuitement au médiateur de la consommation : {{ config.MEDIATOR }}. À défaut d'accord amiable, les tribunaux compétents sont ceux prévus par la loi.</p>
 
 <h2>10. Modification</h2>
 <p>Ces conditions peuvent évoluer ; les abonnés sont informés par e-mail de toute modification substantielle au moins 30 jours avant son entrée en vigueur.</p>

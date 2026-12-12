@@ -23,7 +23,7 @@
 
 <h2>5. Paid plans</h2>
 <ul>
-  <li>Plans: Premium monthly (€{{ "%.2f"|format(prices.premium_month.amount / 100) }} incl. VAT/month), Premium yearly (€{{ "%.2f"|format(prices.premium_year.amount / 100) }}/year), Pro (€{{ "%.2f"|format(prices.pro_month.amount / 100) }}/month). Prices are those shown on the <a href="{{ url('pricing') }}">pricing page</a> at the time of purchase.</li>
+  <li>Plans: Premium monthly (€{{ "%.2f"|format(prices.premium_month.amount / 100) }}/month), Premium yearly (€{{ "%.2f"|format(prices.premium_year.amount / 100) }}/year), Pro (€{{ "%.2f"|format(prices.pro_month.amount / 100) }}/month). {{ config.VAT_NOTE }} Prices are those shown on the <a href="{{ url('pricing') }}">pricing page</a> at the time of purchase.</li>
   <li>Payment is made by card through Stripe. The subscription renews automatically at each term until cancelled.</li>
   <li><strong>Cancellation</strong>: at any time from the dashboard ("Manage subscription"). It takes effect at the end of the current, already paid period; no pro-rata refund unless required by law.</li>
   <li>If a payment fails, Stripe retries it; otherwise the account returns to the free plan.</li>
@@ -41,7 +41,7 @@
 <p>See the <a href="{{ url('privacy') }}">privacy policy</a>.</p>
 
 <h2>9. Mediation and governing law</h2>
-<p>French law. Consumers may use the consumer mediator free of charge ([mediator to be completed]).</p>
+<p>French law. Consumers may use the consumer mediator free of charge ({{ config.MEDIATOR }}).</p>
 
 <h2>10. Changes</h2>
 <p>These terms may change; subscribers are informed by email of any substantial change at least 30 days before it applies.</p>

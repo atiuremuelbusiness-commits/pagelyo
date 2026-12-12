@@ -4,8 +4,8 @@
 {% if legal_note %}<p class="note">{{ legal_note }}</p>{% endif %}
 <h1>Legal notice</h1>
 <h2>Publisher</h2>
-<p>{{ config.COMPANY_NAME }}<br>{{ config.COMPANY_ADDRESS }}<br>{{ config.COMPANY_ID }}<br>Contact: {{ config.CONTACT_EMAIL }}</p>
-<p>Publication director: the publisher's legal representative.</p>
+<p>{{ config.COMPANY_NAME }}<br>{{ config.COMPANY_ADDRESS }}<br>{{ config.COMPANY_ID }}<br>{{ config.VAT_NOTE }}<br>Phone: {{ config.COMPANY_PHONE }}<br>Contact: {{ config.CONTACT_EMAIL }}</p>
+<p>Publication director: {{ config.PUBLICATION_DIRECTOR }}.</p>
 <h2>Hosting</h2>
 <p>{{ config.HOSTING_PROVIDER }}</p>
 <h2>Intellectual property</h2>
